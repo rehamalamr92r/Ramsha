@@ -17,6 +17,7 @@ details{background:#edf3f1;border-radius:14px;padding:12px 16px;font-size:16.5px
 #home h1{font-size:44px;line-height:1.2;color:#0b6e5f}
 .go{background:#0b6e5f;color:#fff;border-radius:14px;padding:16px;font-size:21px;font-weight:700}
 .go.alt{background:#e8502f}
+.pick{display:flex;align-items:center;gap:12px}.pick>b{width:64px}.seg{flex:1;display:flex;background:#e4eae8;border-radius:12px;padding:4px}.seg button{flex:1;padding:10px 6px;border-radius:9px;background:none;font-weight:700;color:#33433f}.seg button.on{background:#0b6e5f;color:#fff}
 .note{font-size:15.5px;color:#4b5a57}
 #app{height:100dvh;display:flex;flex-direction:column;padding:10px;gap:10px}
 #bar{display:flex;gap:12px;align-items:center}
@@ -46,9 +47,12 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
  <h1>رمشة <span style="font-size:.5em;color:#e8502f;font-weight:700" dir="ltr">Ramsha</span></h1>
  <p style="font-size:23px;font-weight:700">عيوني تتكلم</p>
  <p>لمن يسمع ويفهم، ولا يقدر يتكلم أو يتحرك.</p>
+ <div class="pick"><b>المريض</b><span class="seg" id="sexs"><button data-v="f">أنثى</button><button data-v="m">ذكر</button></span></div>
+ <div class="pick"><b>الصوت</b><span class="seg" id="voices"><button data-v="dev">صوت آلي</button><button data-v="own">صوت المريض</button></span></div>
+ <p class="note" id="vn" hidden></p>
  <button class="go" id="start">ابدأ</button>
  <button class="go alt" id="show" hidden>وضع العرض</button>
- <p class="note">ثبّتي الجوال قدام وجهك، على مستوى عيونك، والإضاءة قدامك. بعد «ابدأ» يدخل وضع الراحة، وغمضتين طويلتين تشغله. لما يوصل اللون للي تبينه، غمّضي ثانية لين تسمعين الصفارة.</p>
+ <p class="note">ثبّتوا الجهاز قدام وجه المريض، على مستوى عيونه، والإضاءة قدامه. بعد «ابدأ» يدخل وضع الراحة، وغمضتين طويلتين تشغله. لما يوصل اللون للخيار المطلوب، غمضة ثانية وحدة لين تطلع الصفارة.</p>
  <details id="inst"><summary>إضافة التطبيق للشاشة</summary>
   <button class="small" id="add" hidden>أضف التطبيق</button>
   <p><b>آيفون وآيباد:</b> افتحي الرابط من Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
@@ -75,8 +79,8 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
  <details id="rd"><summary>التقرير اليومي</summary><p id="rt" style="white-space:pre-line"></p>
   <label>يرسل للأهل لحاله الساعة: <select id="rh"><option value="">بدون إرسال</option><option value="18">6 مساءً</option><option value="20">8 مساءً</option><option value="21">9 مساءً</option><option value="22">10 مساءً</option></select></label>
   <p><button class="small" id="rs">أرسله الحين</button></p></details>
- <details><summary>الصوت</summary>
-  <p id="vs"></p><label>ملف صوت مسجل: <input type="file" id="vf" accept=".json,application/json"></label>
+ <details id="vd"><summary>ملف صوت المريض</summary>
+  <p id="vs"></p><label>ملف صوت المريض: <input type="file" id="vf" accept=".json,application/json"></label>
   <p><button class="small" id="vdel" hidden>احذف الصوت المسجل</button></p></details>
  <p class="note">صورة الكاميرا تتحلل داخل جوالك، ولا تنحفظ ولا تنرسل. هذا نموذج أولي، مو جهاز طبي.</p>
  <p id="err" style="color:#b3261e;font-weight:700"></p>
@@ -88,7 +92,7 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
   <label>سرعة التنقل: <b id="sv"></b> ثانية<input type="range" id="speed" min="1" max="5" step="0.25"></label>
   <label>مدة الغمضة: <b id="bv"></b> ثانية<input type="range" id="blink" min="0.4" max="2" step="0.1"></label>
   <label>يرجع لوضع الراحة بعد: <b id="iv"></b> ثانية<input type="range" id="idle" min="30" max="300" step="15"></label>
-  <label>تنبيه الأهل إذا اختفى وجه المريض: <select id="gone"><option value="0">بدون</option><option value="2">بعد دقيقتين</option><option value="5">بعد 5 دقايق</option><option value="15">بعد ربع ساعة</option></select></label>
+  <label>تنبيه الأهل إذا اختفى الوجه: <select id="gone"><option value="0">بدون</option><option value="2">بعد دقيقتين</option><option value="5">بعد 5 دقايق</option><option value="15">بعد ربع ساعة</option></select></label>
   <label>حساسية العين: <b id="tv"></b><input type="range" id="thr" min="0.25" max="0.75" step="0.05"></label>
  </div>
  <div id="typed" hidden></div>
@@ -2611,7 +2615,7 @@ const DATA={
  ]
 };
 const $=i=>document.getElementById(i);
-const cfg={speed:2,blink:.8,thr:.5,idle:60,gone:5,hour:''};
+const cfg={speed:2,blink:.8,thr:.5,idle:60,gone:5,hour:'',sex:'f',voice:''};
 try{Object.assign(cfg,JSON.parse(localStorage.eyes||'{}'))}catch(e){}
 function sync(){for(const[a,b]of[['speed','sv'],['blink','bv'],['thr','tv'],['idle','iv']]){$(a).value=cfg[a];$(b).textContent=cfg[a]}}
 for(const k of['speed','blink','thr','idle'])$(k).oninput=e=>{cfg[k]=+e.target.value;sync();try{localStorage.eyes=JSON.stringify(cfg)}catch(e){}};
@@ -2620,6 +2624,14 @@ sync();
 $('gone').value=cfg.gone;$('rh').value=cfg.hour;
 for(const[a,k]of[['gone','gone'],['rh','hour']])$(a).onchange=e=>{cfg[k]=e.target.value===''?'':+e.target.value;try{localStorage.eyes=JSON.stringify(cfg)}catch(e){}};
 
+/* ذكر أو أنثى: الجمل مكتوبة بصيغة المؤنث، وهنا تتحول للمذكر */
+const HE=[['عطشانة','عطشان'],['تعبانة','تعبان'],['بردانة','بردان'],['حرانة','حران'],['جوعانة','جوعان'],['زعلانة','زعلان'],['فرحانة','فرحان'],['وين زوجي','وين زوجتي'],['غمّضي','غمّض'],['قرّبي','قرّب'],['عندها','عنده'],['تحتاج مساعدة','يحتاج مساعدة'],['وجه المريضة','وجه المريض']];
+const G=t=>cfg.sex==='m'?HE.reduce((x,[a,b])=>x.split(a).join(b),t):t;
+const RAW=JSON.stringify(DATA);
+function setSex(){Object.assign(DATA,JSON.parse(G(RAW)))}
+setSex();
+const saveCfg=()=>{try{localStorage.eyes=JSON.stringify(cfg)}catch(e){}};
+
 /* الصوت */
 let ac;const buf={};
 function unlock(){if(window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(' '));ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}
@@ -2627,13 +2639,17 @@ function beep(f=880,d=.12){if(!ac)return;const o=ac.createOscillator(),g=ac.crea
 /* صوت مسجل (اختياري) محفوظ في هذا الجهاز فقط، وإلا صوت الجوال العربي */
 let pack={};try{pack=JSON.parse(localStorage.eyesVoice||'{}')}catch(e){}
 async function load(id){if(buf[id])return buf[id];if(!pack[id])throw 0;const b=Uint8Array.from(atob(pack[id]),c=>c.charCodeAt(0));return buf[id]=await ac.decodeAudioData(b.buffer)}
-const arVoice=()=>window.speechSynthesis?speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang)):null;
+if(!cfg.voice)cfg.voice=Object.keys(pack).length?'own':'dev';
+const VF=/laila|mariam|maryam|zariyah|salma|hoda|amina|female|ليلى|مريم/i,VM=/maj|tarik|tariq|naayf|hamed|shakir|\bmale|ماجد|طارق/i;
+const arVoice=()=>{if(!window.speechSynthesis)return null;const l=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));return l.find(v=>(cfg.sex==='m'?VM:VF).test(v.name))||l[0]||null};
+/* جملة مسجلة بصيغة المؤنث ما تنقال لمريض ذكر، والعكس */
+const packSex=()=>pack._sex||'f',SEXED=['water','sos','cold','hot'],hasRec=id=>!!pack[id]&&(mode==='show'||cfg.voice==='own'&&(packSex()===cfg.sex||!SEXED.includes(id)));
 function sayText(t){return new Promise(done=>{
  const t0=performance.now(),end=()=>{clearTimeout(tm);done(Math.max(0,1200-(performance.now()-t0)))},tm=setTimeout(end,2500+t.length*130);
  if(!window.speechSynthesis)return;
- const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';const v=arVoice();if(v)u.voice=v;u.rate=.95;u.onend=u.onerror=end;window.keepU=u;speechSynthesis.cancel();speechSynthesis.speak(u)})}
+ const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';const v=arVoice();if(v)u.voice=v;u.pitch=cfg.sex==='f'&&v&&VM.test(v.name)?1.5:1;u.rate=.95;u.onend=u.onerror=end;window.keepU=u;speechSynthesis.cancel();speechSynthesis.speak(u)})}
 async function say(id){
- try{const b=await load(id),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start();return b.duration*1000}
+ try{if(!hasRec(id))throw 0;const b=await load(id),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start();return b.duration*1000}
  catch(e){return sayText(DATA.say[id])}
 }
 
@@ -2663,7 +2679,7 @@ async function sendPeople(list,t){const r=await Promise.all(list.map(p=>sendTo(p
 const norm=w=>w.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 const uni={},bi={};let mine=[];try{mine=JSON.parse(localStorage.eyesMine||'[]')}catch(e){}
 function train(line,w){let p='^';for(const x of line.trim().split(/\s+/)){uni[x]=(uni[x]||0)+w;(bi[norm(p)]=bi[norm(p)]||{})[x]=(bi[norm(p)][x]||0)+w;p=x}}
-DATA.corpus.forEach(l=>train(l,1));mine.forEach(l=>train(l,6));
+function learn(){for(const o of[uni,bi])for(const k in o)delete o[k];DATA.corpus.forEach(l=>train(l,1));mine.forEach(l=>train(l,6))}learn();
 let text='';
 function remember(t){if(!t)return;train(t,6);mine.push(t);mine=mine.slice(-200);try{localStorage.eyesMine=JSON.stringify(mine)}catch(e){}}
 const cur=()=>text.split(' ').pop(), prevWord=()=>text.split(' ').slice(-2,-1)[0]||'^';
@@ -2750,8 +2766,8 @@ async function next(){
 /* الطوارئ: 5 ثواني للإلغاء بغمضة، وبعدها صفارة ورسالة للكل */
 let alarm='',aT,aEnd=0;
 function alarmCount(){alarm='count';$('alarm').hidden=false;$('aok').textContent='إلغاء';let n=5;
- const tick=()=>{if(alarm!=='count')return;if(!n)return alarmRing();$('am').textContent='بنرسل طوارئ بعد '+n+'، غمّضي للإلغاء';beep(660,.15);n--;aT=setTimeout(tick,1000)};tick()}
-function alarmRing(){alarm='ring';note1('sos');aEnd=performance.now()+120000;$('aok').textContent='أنا وصلت عندها';$('am').textContent='طوارئ! تحتاج مساعدة الحين';
+ const tick=()=>{if(alarm!=='count')return;if(!n)return alarmRing();$('am').textContent=G('بنرسل طوارئ بعد '+n+'، غمّضي للإلغاء');beep(660,.15);n--;aT=setTimeout(tick,1000)};tick()}
+function alarmRing(){alarm='ring';note1('sos');aEnd=performance.now()+120000;$('aok').textContent=G('أنا وصلت عندها');$('am').textContent=G('طوارئ! تحتاج مساعدة الحين');
  const t='🚨 طوارئ: '+DATA.say.sos;$('msg').textContent='';send(t,true);if(people.length)sendPeople(people,t).then(o=>{if(alarm==='ring')$('am').textContent+='\nالرسالة: '+o});
  let k=0;const loop=()=>{if(alarm!=='ring')return;if(performance.now()>aEnd)return alarmStop();if(k++%4===3)say('sos');else for(let j=0;j<4;j++)setTimeout(()=>alarm==='ring'&&beep(j%2?700:1050,.22),j*250);aT=setTimeout(loop,k%4===0?4000:1300)};loop()}
 function alarmStop(){alarm='';clearTimeout(aT);$('alarm').hidden=true;go('main');pauseTo=performance.now()+800;active=performance.now()}
@@ -2770,10 +2786,10 @@ let shut=0,openAt=0,beeped=false,fired=false,target=0,seen=0,lost=false,back1=0;
 const bar=p=>$('hold').firstChild.style.width=p*100+'%';
 function step(score,face,now){
  if(face){if(now-seen>2000)back1=now;seen=now;if(lost&&now-back1>10000)lost=false}
- else if(cfg.gone&&!lost&&!alarm&&mode!=='show'&&now-seen>cfg.gone*60000){lost=true;beep(500,.4);const t='تنبيه: التطبيق ما يشوف وجه المريض من '+(cfg.gone===2?'دقيقتين':cfg.gone===5?'5 دقايق':'ربع ساعة')+'. تأكدوا من مكان الآيباد والإضاءة.';send(t);if(people.length)sendPeople(people,t)}
+ else if(cfg.gone&&!lost&&!alarm&&mode!=='show'&&now-seen>cfg.gone*60000){lost=true;beep(500,.4);const t=G('تنبيه: التطبيق ما يشوف وجه المريضة من ')+(cfg.gone===2?'دقيقتين':cfg.gone===5?'5 دقايق':'ربع ساعة')+'. تأكدوا من مكان الآيباد والإضاءة.';send(t);if(people.length)sendPeople(people,t)}
  const closed=face&&score>cfg.thr, busy=now<pauseTo;
  $('cam').className=!face?'':closed?'shut':'ok';
- if(!face){shut=openAt=0;beeped=fired=false;bar(0);if(now-seen>1500&&!busy)$('msg').textContent='ما أشوف وجهك، قرّبي الجوال';return}
+ if(!face){shut=openAt=0;beeped=fired=false;bar(0);if(now-seen>1500&&!busy)$('msg').textContent=G('ما أشوف وجهك، قرّبي الجوال');return}
  if($('msg').textContent.startsWith('ما أشوف'))$('msg').textContent='';
  if(closed&&!busy){
   openAt=0;if(!shut){shut=now;beeped=fired=false;target=now-moved<250?prev:i}
@@ -2830,13 +2846,19 @@ $('start').onclick=()=>begin('menu');$('show').onclick=()=>begin('show');
 /* الصفحة الرئيسية */
 function home(){
  $('rt').textContent=report();
- const n=Object.keys(pack).length;$('show').hidden=!DATA.show.every(k=>pack[k]);$('vdel').hidden=!n;
+ const n=Object.keys(pack).filter(k=>k!=='_sex').length,own=cfg.voice==='own';
+ for(const[b,v]of[['sexs',cfg.sex],['voices',cfg.voice]])for(const x of $(b).children){x.classList.toggle('on',x.dataset.v===v);x.setAttribute('aria-pressed',x.dataset.v===v)}
+ $('voices').children[1].textContent=G(cfg.sex==='f'?'صوت المريضة':'صوت المريض');
+ $('vn').hidden=!own;$('vn').textContent=!n?'ما فيه ملف صوت لسه. اختاريه من «ملف صوت المريض» تحت. لين ذاك الوقت بيطلع الصوت الآلي.':'الجمل الجاهزة بصوت المريض، والكلام المكتوب بالصوت الآلي.'+(packSex()!==cfg.sex?' وبعض الجمل بالصوت الآلي، لأن الملف مسجل '+(packSex()==='f'?'لأنثى.':'لذكر.'):'');
+ $('show').hidden=!DATA.show.every(k=>pack[k]);$('vdel').hidden=!n;
  $('vs').textContent=n?'فيه صوت مسجل: '+n+' جملة، محفوظ في هذا الجهاز بس.':arVoice()?'التطبيق يستخدم صوت جوالك العربي.':'إذا ما طلع صوت، نزّلي صوت عربي من إعدادات الجوال.';
  $('unpair').hidden=!topic;$('pair').textContent=topic?'أظهر الباركود':'أنشئ باركود للأهل';
 }
 $('vf').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),k=Object.keys(j).filter(x=>DATA.say[x]&&typeof j[x]==='string');if(!k.length)throw 0;
-  pack=Object.fromEntries(k.map(x=>[x,j[x]]));for(const x in buf)delete buf[x];localStorage.eyesVoice=JSON.stringify(pack);home()}catch(err){$('vs').textContent='ما قدرت أقرأ الملف. تأكدي إنه ملف الصوت الصحيح.'}};
-$('vdel').onclick=()=>{pack={};for(const x in buf)delete buf[x];try{delete localStorage.eyesVoice}catch(e){}home()};
+  pack=Object.fromEntries(k.map(x=>[x,j[x]]));if(j._sex==='m'||j._sex==='f')pack._sex=j._sex;cfg.voice='own';saveCfg();for(const x in buf)delete buf[x];localStorage.eyesVoice=JSON.stringify(pack);home()}catch(err){$('vs').textContent='ما قدرت أقرأ الملف. تأكدي إنه ملف الصوت الصحيح.'}};
+$('vdel').onclick=()=>{pack={};cfg.voice='dev';saveCfg();for(const x in buf)delete buf[x];try{delete localStorage.eyesVoice}catch(e){}home()};
+$('sexs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;cfg.sex=v;saveCfg();setSex();learn();home()};
+$('voices').onclick=e=>{const v=e.target.dataset.v;if(!v)return;cfg.voice=v;saveCfg();if(v==='own'&&!Object.keys(pack).length)$('vd').open=true;home()};
 $('pair').onclick=()=>{
  if(!topic){topic='ramsha-'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.eyesTopic=topic}catch(e){}}
  const u=new URL(location.href);u.search='';u.hash=topic;const q=qrcode(0,'M');q.addData(u.href);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});home()};
