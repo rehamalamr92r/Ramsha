@@ -19,6 +19,7 @@ details{background:#edf3f1;border-radius:14px;padding:12px 16px;font-size:16.5px
 .go.alt{background:#e8502f}
 .pick{display:flex;align-items:center;gap:12px}.pick>b{width:56px;flex:none}#hear{padding:10px}.seg{flex:1;min-width:0;display:flex;background:#e4eae8;border-radius:12px;padding:4px}.seg button{flex:1;min-width:0;padding:10px 3px;border-radius:9px;background:none;font-weight:700;color:#33433f}.seg button.on{background:#0b6e5f;color:#fff}
 #cs:not(:empty){position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:3;background:#14201e;color:#fff;font-weight:700;border-radius:12px;padding:12px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#fff;color:#14201e;border:1px solid #9db3ad;border-radius:10px;padding:10px 12px;font-size:16px;font-weight:700}.chips button.on{background:#0b6e5f;color:#fff;border-color:#0b6e5f}#hs button.off{text-decoration:line-through;color:#4b5a57;background:#e4eae8}.f textarea{font:inherit;font-size:17px;line-height:1.7;padding:11px;border:1px solid #9db3ad;border-radius:10px;width:100%;background:#fff;color:#14201e}
 .note{font-size:15.5px;color:#4b5a57}
 #app{height:100dvh;display:flex;flex-direction:column;padding:10px;gap:10px}
 #bar{display:flex;gap:12px;align-items:center}
@@ -59,6 +60,14 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
   <button class="small" id="add" hidden>أضف التطبيق</button>
   <p><b>آيفون وآيباد:</b> افتحي الرابط من Safari، ثم زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</p>
   <p><b>أندرويد:</b> افتحيه من Chrome، ثم النقاط الثلاث، ثم «تثبيت التطبيق».</p></details>
+ <details id="md"><summary>جمل المريض الخاصة</summary>
+  <p>اكتبوا هنا الجمل اللي يحتاجها، كل جملة في سطر. تطلع له في القائمة تحت «كلامي»، وتنحفظ في هذا الجهاز بس.</p>
+  <div id="gs" class="chips"></div>
+  <div class="f"><input id="gn" maxlength="16" aria-label="اسم المجموعة"><textarea id="gt2" rows="7" aria-label="الجمل"></textarea></div>
+  <p id="gc"></p>
+  <p>تبون اسم قصير على الزر؟ اكتبوا: <b>ماما = نادوا ماما، أبغاها عندي</b></p>
+  <p><button class="small" id="mout">احفظ نسخة</button> <button class="small" id="min">افتح نسخة</button><input type="file" id="mf" accept=".txt,text/plain" hidden> <b id="ms"></b></p>
+  <p><b>أخفوا اللي ما يناسبه من القائمة:</b></p><div id="hs" class="chips"></div></details>
  <details id="cd"><summary>جهات الاتصال (واتساب وتيليجرام)</summary>
   <div id="list"></div><p id="cs"></p>
   <div class="f"><b>واتساب</b>
@@ -2621,7 +2630,7 @@ const DATA={
  ]
 };
 const $=i=>document.getElementById(i);
-const cfg={speed:2,blink:.8,thr:.5,idle:60,gone:5,hour:'',sex:'f',voice:'',tone:0};
+const cfg={speed:2,blink:.8,thr:.5,idle:60,gone:5,hour:'',sex:'f',voice:'',tone:0,hide:[]};
 try{Object.assign(cfg,JSON.parse(localStorage.eyes||'{}'))}catch(e){}
 function sync(){for(const[a,b]of[['speed','sv'],['blink','bv'],['thr','tv'],['idle','iv']]){$(a).value=cfg[a];$(b).textContent=cfg[a]}}
 for(const k of['speed','blink','thr','idle'])$(k).oninput=e=>{cfg[k]=+e.target.value;sync();try{localStorage.eyes=JSON.stringify(cfg)}catch(e){}};
@@ -2703,7 +2712,7 @@ async function sendPeople(list,t){const r=await Promise.all(list.map(p=>sendTo(p
 const norm=w=>w.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 const uni={},bi={};let mine=[];try{mine=JSON.parse(localStorage.eyesMine||'[]')}catch(e){}
 function train(line,w){let p='^';for(const x of line.trim().split(/\s+/)){uni[x]=(uni[x]||0)+w;(bi[norm(p)]=bi[norm(p)]||{})[x]=(bi[norm(p)][x]||0)+w;p=x}}
-function learn(){for(const o of[uni,bi])for(const k in o)delete o[k];DATA.corpus.forEach(l=>train(l,1));mine.forEach(l=>train(l,6))}learn();
+function learn(){for(const o of[uni,bi])for(const k in o)delete o[k];DATA.corpus.forEach(l=>train(l,1));mine.forEach(l=>train(l,6));try{phr.forEach(g=>lines(g.t).forEach(x=>train(x.t.replace(/[،,.!؟]/g,' '),3)))}catch(e){}}
 let text='';
 function remember(t){if(!t)return;train(t,6);mine.push(t);mine=mine.slice(-200);try{localStorage.eyesMine=JSON.stringify(mine)}catch(e){}}
 const cur=()=>text.split(' ').pop(), prevWord=()=>text.split(' ').slice(-2,-1)[0]||'^';
@@ -2732,7 +2741,7 @@ async function painSay(it,n){
 
 /* السجل والتقرير اليومي: محفوظ في هذا الجهاز فقط */
 let diary=[];try{diary=JSON.parse(localStorage.eyesDiary||'[]')}catch(e){}
-const label=k=>k==='free'?'كتب رسالة':k==='sos'?'طوارئ':(Object.values(DATA.menus).flat().find(x=>x.say===k)||{}).label||k;
+const label=k=>k.startsWith('x:')?k.slice(2):k==='free'?'كتب رسالة':k==='sos'?'طوارئ':(Object.values(DATA.menus).flat().find(x=>x.say===k)||{}).label||k;
 function note1(k,n){diary.push({k,n,t:Date.now()});diary=diary.slice(-1500);try{localStorage.eyesDiary=JSON.stringify(diary)}catch(e){}}
 function report(){
  const d0=new Date();d0.setHours(0,0,0,0);const day=diary.filter(x=>x.t>=d0.getTime()),c={};
@@ -2760,10 +2769,28 @@ async function speakText(){
  const ms=await sayText(t);text='';go('main');pauseTo=performance.now()+ms+700;
 }
 
+/* جمل المريض الخاصة: سطر لكل جملة، و«اسم = جملة» لو تبون اسم قصير */
+const GDEF=[['👥','الناس','ماما = نادوا ماما، أبغاها عندي\nأختي = نادوا أختي'],['🧍','جسمي','عدلوا جلستي\nالمخدة = عدلوا المخدة'],['🍽️','أكل وشرب','أبغى عصير\nأبغى قهوة'],['☀️','يومي','أبغى أصلي\nالتلفزيون = شغلوا التلفزيون'],['💗','مشاعري','طفشت، سولفوا معي\nأبغى أجلس لحالي'],['✨','جمل ثانية','شكراً لكم']];
+let phr=GDEF.map(g=>({n:g[1],t:''}));try{const j=JSON.parse(localStorage.eyesPhrases||'null');if(Array.isArray(j))phr=phr.map((g,k)=>j[k]&&typeof j[k].t==='string'?{n:String(j[k].n||g.n),t:j[k].t}:g)}catch(e){}
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(x=>/[^=\s]/.test(x)).map(x=>{const q=x.indexOf('='),a=q>0?x.slice(0,q).trim():'',b=q>0?x.slice(q+1).trim():x,w=b.replace(/[،,.!؟]/g,' ').split(/\s+/).filter(Boolean);return{label:a||(w.length>3?w.slice(0,3).join(' ')+'…':w.join(' ')),t:b}}).filter(x=>x.t);
+const keepPhr=()=>{try{localStorage.eyesPhrases=JSON.stringify(phr);return true}catch(e){return false}};
+const mineGroups=()=>phr.map((g,k)=>({icon:GDEF[k][0],label:g.n,L:lines(g.t)})).filter(g=>g.L.length);
+let mineNow=[];
+function mineMenu(){const g=mineGroups();if(g.length===1)return groupMenu(g[0],'main');mineNow=g.map(x=>({icon:x.icon,label:x.label,f:()=>groupMenu(x,'mine')})).concat({icon:'↩️',label:'رجوع',f:()=>go('main')});go('mine')}
+function groupMenu(g,back){mineNow=g.L.map(x=>({icon:'',label:x.label,f:()=>sayMine(x)})).concat({icon:'↩️',label:'رجوع',f:()=>back==='mine'?mineMenu():go('main')});go('mine')}
+async function sayMine(x){
+ $('msg').textContent=x.t;pauseTo=performance.now()+20000;note1('x:'+x.label);send(x.t);
+ const id='x:'+x.t;let ms;if(cfg.voice==='own'&&pack[id]){DATA.say[id]=x.t;ms=await say(id)}else ms=await sayText(x.t);
+ if(people.length)setTimeout(()=>{askTo(x.t);pauseTo=performance.now()+400},ms+300);else go('main');pauseTo=performance.now()+ms+700}
+/* القائمة بعد الإخفاء، ومعها «كلامي» إذا فيه جمل */
+const key=it=>it.say||it.go;
+function shown(m){let L=DATA.menus[m].filter(it=>!cfg.hide.includes(key(it))&&!(it.go&&it.go!=='main'&&it.go!=='kb'&&!shown(it.go).some(x=>x.go!=='main')));
+ if(m==='main'&&mineGroups().length){const k=L.findIndex(x=>x.go==='pain');L=L.slice();L.splice(k<0?1:k,0,{icon:'⭐',label:'كلامي',f:mineMenu})}return L}
+
 /* القوائم */
 let mode='menu',menu='main',i=0,prev=0,moved=0,pauseTo=0,line=-1;
 const kb=()=>menu.startsWith('kb');let loops=0;
-function items(){return menu==='kb'?kbNow:menu==='kbsub'||menu==='level'?sub:menu==='to'?toList:DATA.menus[menu]}
+function items(){return menu==='kb'?kbNow:menu==='kbsub'||menu==='level'?sub:menu==='to'?toList:menu==='mine'?mineNow:shown(menu)}
 function draw(){
  $('grid').innerHTML='';
  items().forEach((it,k)=>{const b=document.createElement('button'),s=document.createElement('span');s.textContent=it.icon;if(it.icon)b.append(s);b.append(it.label);if(it.wide)b.classList.add('wide');if(k===i)b.classList.add('on');b.onclick=()=>pick(k);$('grid').append(b)});
@@ -2877,7 +2904,25 @@ async function begin(m){
 $('start').onclick=()=>begin('menu');$('show').onclick=()=>begin('show');
 
 /* الصفحة الرئيسية */
+let gk=0;
+function drawPhr(){const c=(id,arr,f)=>{$(id).innerHTML='';arr.forEach((x,k)=>{const b=document.createElement('button');f(b,x,k);$(id).append(b)})};
+ c('gs',phr,(b,g,k)=>{const n=lines(g.t).length;b.textContent=GDEF[k][0]+' '+g.n+(n?' ('+n+')':'');b.classList.toggle('on',k===gk);b.onclick=()=>{gk=k;drawPhr();loadG()}});
+ c('hs',['water','bath','comfort','call','son','nurse','doctor','pain','yesno','love','light'],(b,x)=>{const it=Object.values(DATA.menus).flat().find(y=>key(y)===x);b.textContent=(cfg.hide.includes(x)?'مخفي: ':'')+it.icon+' '+it.label;b.classList.toggle('off',cfg.hide.includes(x));b.setAttribute('aria-pressed',cfg.hide.includes(x));b.onclick=()=>{cfg.hide=cfg.hide.includes(x)?cfg.hide.filter(y=>y!==x):cfg.hide.concat(x);saveCfg();drawPhr()}});
+ const n=lines(phr[gk].t).length;$('gc').textContent=!n?'':n>6?n+' جمل. الأفضل 6 أو أقل، عشان ما يطول انتظاره. حطوا الأهم أول.':n+' من 6. الأهم أول.'}
+function loadG(){$('gn').value=phr[gk].n;$('gt2').value=phr[gk].t;$('gt2').placeholder='مثال:\n'+GDEF[gk][2]}
+$('gn').oninput=()=>{phr[gk].n=$('gn').value.trim()||GDEF[gk][1];keepPhr();drawPhr()};
+$('gt2').oninput=()=>{phr[gk].t=$('gt2').value;$('ms').textContent=keepPhr()?'انحفظ ✓':'ما قدرت أحفظ في هذا الجهاز.';drawPhr();learn()};
+$('mout').onclick=async()=>{const f=new File(['\ufeff'+phr.map(g=>'# '+g.n+'\n'+g.t.trim()).join('\n\n')+'\n'],'Ramsha_phrases.txt',{type:'text/plain'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+$('min').onclick=()=>$('mf').click();
+$('mf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const G2=[];for(const l of(await f.text()).replace(/\ufeff|\r/g,'').split('\n')){const m=l.match(/^\s*#\s*(.+)/);if(m)G2.push({n:m[1].trim().slice(0,16),t:''});else if(l.trim()&&G2.length)G2[G2.length-1].t+=l.trim()+'\n'}
+ e.target.value='';if(!G2.length||G2.length>GDEF.length||!G2.some(g=>lines(g.t).length)){$('ms').textContent='الملف مو صحيح. كل مجموعة تبدأ بـ # واسمها، وبحد أقصى 6 مجموعات.';return}
+ if(phr.some(g=>g.t.trim())&&!confirm('الجمل الموجودة بتنمسح وتجي بدالها جمل الملف. نكمل؟'))return;
+ phr=GDEF.map((g,k)=>G2[k]||{n:g[1],t:''});keepPhr();gk=0;drawPhr();loadG();learn();$('ms').textContent='انفتحت النسخة ✓'};
+learn();
 function home(){
+ drawPhr();loadG();
  $('rt').textContent=report();
  const n=Object.keys(pack).filter(k=>k!=='_sex').length,own=cfg.voice==='own';
  for(const[b,v]of[['sexs',cfg.sex],['voices',cfg.voice]])for(const x of $(b).children){x.classList.toggle('on',x.dataset.v===v);x.setAttribute('aria-pressed',x.dataset.v===v)}
@@ -2888,7 +2933,7 @@ function home(){
  $('vs').textContent=n?'فيه صوت مسجل: '+n+' جملة، محفوظ في هذا الجهاز بس.':arVoice()?'الجمل الجاهزة بصوت طبيعي، والكلام المكتوب بصوت الجهاز.':'إذا ما طلع صوت، نزّلي صوت عربي من إعدادات الجوال.';
  $('unpair').hidden=$('pt').hidden=!topic;$('tp').textContent=topic;$('pair').textContent=topic?'أظهر الباركود':'أنشئ باركود للأهل';
 }
-$('vf').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),k=Object.keys(j).filter(x=>DATA.say[x]&&typeof j[x]==='string');if(!k.length)throw 0;
+$('vf').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text()),k=Object.keys(j).filter(x=>(DATA.say[x]||x.startsWith('x:'))&&typeof j[x]==='string');if(!k.length)throw 0;
   pack=Object.fromEntries(k.map(x=>[x,j[x]]));if(j._sex==='m'||j._sex==='f')pack._sex=j._sex;cfg.voice='own';saveCfg();for(const x in buf)delete buf[x];localStorage.eyesVoice=JSON.stringify(pack);home()}catch(err){$('vs').textContent='ما قدرت أقرأ الملف. تأكدي إنه ملف الصوت الصحيح.'}};
 $('vdel').onclick=()=>{pack={};cfg.voice='dev';saveCfg();for(const x in buf)delete buf[x];try{delete localStorage.eyesVoice}catch(e){}home()};
 $('sexs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;cfg.sex=v;saveCfg();setSex();learn();home()};
