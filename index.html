@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-9"><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-10"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رمشة | Ramsha</title>
 <meta name="description" content="تطبيق يساعد من لا يقدر يتكلم أو يتحرك على الكلام بغمضة عينه">
@@ -2637,15 +2637,36 @@ async function restBg(){const R=$('rest');if(!cfg.rb||!token){R.className='';R.s
 setInterval(()=>{if(resting)restBg()},6e5);
 
 /* مقاطع يوتيوب القصيرة. قائمة UUSH هي «شورتس القناة» وتتجدد لحالها */
-const SHO=[['😂','ضحك · مستر بين','kAGrHCLFmlK3H2kd6isipg'],['🍰','طبخ · عبير الصغير','goKH0e1n5II305aJamUnWA'],['🐱','حيوانات · The Dodo','INb0wqPz-A0dV9nARjJlOQ'],['🌍','طبيعة · BBC Earth','wmZiChSryoWQCZMIQezgTg'],['🔬','عالمنا · ناشونال جيوغرافيك أبوظبي','LiTe0aOHShx7hXGyqZ9UIw'],['🕌','دينية · عمر عبدالكافي','KUOmGXE9Ytlc2EzpGqimtw']].map(x=>({s:'sho',ic:x[0],n:x[1],list:'UUSH'+x[2],rnd:15}));
+const SHG=[['😂','كوميديا',[['شباب البومب','9gXVK0mYJXC6JtYBzfAGKw'],['تلفاز ١١','u8IbV0yWIiK2QjYFVVD4AA'],['مسامير','UrFWYicKHIMxh12CozCHSw'],['مستر بين','kAGrHCLFmlK3H2kd6isipg']]],
+['🎭','مسلسلات قصيرة',[['MBC شاهد','okgtRLAWKNPdfFMaSfLLbA'],['دراما في دقيقة','OJCmHM3E4bk3swv57Ouffw',3]]],
+['🌟','يوتيوبرز',[['أبو فلة','qq5n-Oe-r1EEHI3yvhVJcA'],['نور ستارز','hOPyo-uWLVi5uO53mSBX-w']]],
+['🌍','سفر ومعلومات',[['جو حطاب','e6eisvsctSPvBhmincn6kA'],['متع عقلك','Q0imqAHB4pJWvIih3xTH5A'],['ناشونال جيوغرافيك','LiTe0aOHShx7hXGyqZ9UIw']]],
+['🍰','طبخ',[['عبير الصغير','goKH0e1n5II305aJamUnWA'],['الطبخ السعودي','5P0ukilbdzV5Owsqs4Ww5A',5]]],
+['🎨','ديكور وأشغال',[['ديكور في دقيقة','JyyF8_Sjt2tXquw_uPLSbg',3]]],
+['🧸','كرتون',[['سبيستون','uQKih3Ac3NABADQKQdeV6A']]],
+['🐱','حيوانات وطبيعة',[['حيوانات','INb0wqPz-A0dV9nARjJlOQ'],['طبيعة','wmZiChSryoWQCZMIQezgTg']]],
+['🕌','دينية',[['عمر عبدالكافي','KUOmGXE9Ytlc2EzpGqimtw'],['نبيل العوضي','pPZKwayH_pWPF20Ls0hgVw'],['بدر المشاري','5542b_gY_7sj0xKvAok-OQ']]]
+].map(g=>({ic:g[0],n:g[1],L:g[2].map(x=>({s:'sho',ic:g[0],n:x[0],list:'UUSH'+x[1],rnd:x[2]||15}))})),SHO=SHG.flatMap(g=>g.L),shRnd=v=>Math.floor(Math.random()*(v.rnd||1));
+/* منوّع: كل غمضة من قناة ثانية */
+const shMix=(n,L)=>{const c=L[Math.floor(Math.random()*L.length)];return{s:'sho',n,mix:L,cur:c,h:[],list:c.list,rnd:c.rnd}};
+function shoPlay(c,ix){const v=vNow;v.cur=c;v.list=c.list;v.ix=ix;try{yt.loadPlaylist({listType:'playlist',list:c.list,index:ix})}catch(e){}vidWatch(v)}
+const shoId=()=>{try{return yt.getVideoData().video_id||''}catch(e){return''}};
+function shoGo(d){const v=vNow;if(!v||!yt)return;vidMsg(d>0?'⏭️ اللي بعده...':'⏮️ اللي قبله...');
+ if(v.mix){if(d<0){const o=v.h.pop();if(o)shoPlay(o[0],o[1]);else vidMsg('هذا أول مقطع.');if(!o)setTimeout(()=>{vidPlay();vidMsg('')},1200);return}
+  v.h.push([v.cur,v.ix||0]);v.h=v.h.slice(-30);let c=v.cur;for(let k=0;k<9&&c===v.cur;k++)c=v.mix[Math.floor(Math.random()*v.mix.length)];shoPlay(c,c===v.cur?(v.ix||0)+1:shRnd(c));return}
+ const id=shoId();try{d>0?yt.nextVideo():yt.previousVideo()}catch(e){}
+ /* لو يوتيوب ما غيّر المقطع، نغيّره إحنا */
+ if(id)setTimeout(()=>{if(vNow!==v||zone!=='vid'||menu!=='zone'||shoId()!==id)return;try{const n=(yt.getPlaylist()||[]).length,k=yt.getPlaylistIndex();if(n>1)yt.playVideoAt((k+d+n)%n);else if(v.list)yt.loadPlaylist({listType:'playlist',list:v.list,index:shRnd({rnd:15})});else{yt.seekTo(0,true);yt.playVideo()}}catch(e){}},2200)}
 const isSho=()=>zone==='vid'&&!!vNow&&vNow.s==='sho',isClip=u=>!!vidLink(u)&&!!vidLink(u).vid,isTT=u=>/^https?:\/\/([\w-]+\.)*tiktok\.com\//i.test(u);
 {const f=clips.filter(x=>x.f);for(const x of f)if(!pics.some(y=>y.u===x.u||y.f===x.f))pics.push({f:x.f,u:x.u||x.f,k:'v',n:x.n,id:x.id,d:x.d,c:''});const n=clips.length;clips=clips.filter(x=>x.y);if(f.length)picKeep();if(n!==clips.length)clipKeep()}
 function clipAdd(u,n,id,d){const l=vidLink(u);if(!l||!l.vid)return null;const o=clips.find(x=>x.y===l.vid);if(o)return o;const x={y:l.vid,n,id,d};clips.push(x);clipKeep();return x}
 const clipNew=()=>clips.filter(x=>!x.s);
 function famOpen(m){const L=clips.slice().sort((a,b)=>(a.s?1:0)-(b.s?1:0)||b.d-a.d);if(m){const y=L.findIndex(x=>x.id===m.id&&x.d===m.d);if(y>=0)L.unshift(...L.splice(y,1));else{zone?zoneBack():go('main');$('msg').textContent='هذا المقطع ما يشتغل هنا.';return}}
  if(zone&&zone!=='vid')zoneClose();clips.forEach(x=>x.s=1);clipKeep();vidOpen({s:'sho',n:'من أهلي',ids:L.map(x=>x.y)})}
-function shoFail(){const v=vNow;if(!v||zone!=='vid')return;if(v.list&&/^UUSH/.test(v.list)&&!v.sh&&!v.fb){v.fb=1;v.list='UU'+v.list.slice(4);vErr=0;try{yt.loadPlaylist({listType:'playlist',list:v.list,index:0})}catch(e){}vidWatch(v);return}zoneClose();shoMenu();$('msg').textContent='«'+v.n+'» ما اشتغل الحين. فيه أنواع ثانية.'}
-function shoMenu(){const n=clipNew().length;mineNow=[...(clips.length?[Z('💌','من أهلي'+(n?' · '+AR(n)+' جديد':''),()=>famOpen())]:[]),...vids.filter(v=>v.s==='sho').map(v=>Z('🎞️',v.n,()=>vidOpen(v))),...SHO.map(v=>Z(v.ic,v.n,()=>vidOpen(v))),bk(watchMenu)];go('mine')}
+function shoFail(){const v=vNow;if(!v||zone!=='vid')return;if(v.mix&&++vErr<6){shoGo(1);v.h.pop();return}if(!v.mix&&v.list&&/^UUSH/.test(v.list)&&!v.sh&&!v.fb){v.fb=1;v.list='UU'+v.list.slice(4);vErr=0;try{yt.loadPlaylist({listType:'playlist',list:v.list,index:0})}catch(e){}vidWatch(v);return}zoneClose();shoMenu();$('msg').textContent='«'+v.n+'» ما اشتغل الحين. فيه أنواع ثانية.'}
+function shoGroup(g){mineNow=[Z('🔀','الكل',()=>vidOpen(shMix(g.n,g.L))),...g.L.map(v=>Z(v.ic,v.n,()=>vidOpen(v))),bk(shoMenu)];go('mine')}
+function shoMine(){const L=vids.filter(v=>v.s==='sho'),o=L.filter(v=>v.vid);mineNow=[...L.map(v=>Z('🎞️',v.n,()=>vidOpen(v.list?v:{s:'sho',n:v.n,ids:[v,...o.filter(x=>x!==v)].map(x=>x.vid)}))),bk(shoMenu)];go('mine')}
+function shoMenu(){const n=clipNew().length;mineNow=[...(clips.length?[Z('💌','من أهلي'+(n?' · '+AR(n)+' جديد':''),()=>famOpen())]:[]),Z('🔀','منوّع',()=>vidOpen(shMix('منوّع',SHG.filter(g=>g.n!=='دينية').flatMap(g=>g.L)))),...SHG.map(g=>Z(g.ic,g.n,()=>g.L.length>1?shoGroup(g):vidOpen(g.L[0]))),...(vids.some(v=>v.s==='sho')?[Z('⭐','قنواتي',shoMine)]:[]),bk(watchMenu)];go('mine')}
 
 /* متى نعرضها: عيونها مفتوحة 5 ثواني، وما هي وسط كتابة أو اختيار أو قراءة قرآن أو تسبيح */
 function inTick(){const n=unread().length,now=performance.now(),pr=prP.length&&prPos()?'🕌 حان وقت صلاة '+prNames():'',ms=!n?'':n===1?'💌 رسالة جديدة':n===2?'💌 رسالتين جديدة':'💌 '+AR(n)+' رسايل جديدة';
@@ -3046,7 +3067,7 @@ $('rest').onclick=wake;
 /* النوم: عيون مغمضة 10 ثواني في القوائم = راحة. الصوتيات: نص ساعة بدون ما تفتح عيونها، ويرجع للمكان اللي غمضت عنده */
 let openT=0,slpP=null,slept=null;
 function sleepNow(){const p=zone==='aud'&&slpP,k=aK;if(zone)zoneClose();if(p&&p.k===k){aPos[k]={i:p.i,t:p.t};try{localStorage.eyesApos=JSON.stringify(aPos)}catch(e){}}wakes=[];rest();shut=openAt=0;beeped=fired=false;bar(0)}
-let zL=0;const zMove=(d,q)=>{if(zone==='pic')return picMove(d,q);if(!q)try{yt.nextVideo()}catch(e){}};
+let zL=0;const zMove=(d,q)=>{if(zone==='pic')return picMove(d,q);if(!q)shoGo(1)};
 let shut=0,openAt=0,beeped=false,fired=false,target=0,seen=0,lost=false,back1=0;
 const bar=p=>$('hold').firstChild.style.width=p*100+'%';
 function step(score,face,now){
@@ -3092,7 +3113,7 @@ const QS=[["الفاتحة",7],["البقرة",286],["آل عمران",200],["ا
 let zone='',zmNow=[],zRest=0;
 const Z=(icon,label,f)=>({icon,label,f});
 const ZS=['q','vid','tas','aud','pic'];
-function zoneOpen(z){inHide();zone=z;menu='zone';wakes=[];$('grid').hidden=true;for(const k of ZS)$('z'+k).hidden=k!==z;$('zh').hidden=false;$('zh').textContent=z==='q'?'غمضة طويلة: الصفحة الجاية · أطول، لين الصفارة الثانية: القائمة':z==='pic'||isSho()?'غمضة طويلة: الجاي · غمضتين ورا بعض: القائمة':'للقائمة: غمضتين طويلتين ورا بعض';$('msg').textContent='';pauseTo=performance.now()+600;active=performance.now()}
+function zoneOpen(z){inHide();zone=z;menu='zone';wakes=[];$('grid').hidden=true;for(const k of ZS)$('z'+k).hidden=k!==z;$('zh').hidden=false;$('zh').onclick=()=>{if(isSho()&&menu==='zone')shoGo(1)};$('zh').textContent=z==='q'?'غمضة طويلة: الصفحة الجاية · أطول، لين الصفارة الثانية: القائمة':isSho()&&z==='vid'?'⏭️ غمضة وحدة طويلة لين الصفارة: اللي بعده · غمضتين ورا بعض: القائمة':z==='pic'?'غمضة طويلة: الجاي · غمضتين ورا بعض: القائمة':'للقائمة: غمضتين طويلتين ورا بعض';$('msg').textContent='';pauseTo=performance.now()+600;active=performance.now()}
 function zoneHide(){for(const k of ZS)$('z'+k).hidden=true;$('zh').hidden=true;$('grid').hidden=false}
 function zoneClose(){if(menu==='zone')menu='main';if(zone==='vid')vidStop();if(zone==='aud')audStop();if(zone==='pic')picStop();clearInterval(tasT);zone='';zoneHide()}
 function zoneBack(){const z=zone;if(!z)return go('soul');zoneOpen(z);if(z==='vid')vidPlay();if(z==='pic')picShow(pI);if(z==='aud')audPlay();if(z==='tas')tasRun();if(z==='q')qRender()}
@@ -3100,7 +3121,7 @@ const zoneExit=()=>{zoneClose();go('main')};
 const zSos=()=>Z('🚨','طوارئ',()=>{zoneClose();alarmCount('sos')});
 const zPause=()=>{if(zone==='vid'){vidSave();try{yt.pauseVideo()}catch(e){}}if(zone==='aud')audStop();if(zone==='pic')$('pvid').pause();};
 function zoneMenu(){zPause();clearInterval(tasT);
- if(zone==='pic')return picMenu();if(isSho())return zm([Z('▶️','كمّل',zoneBack),zSos(),Z('⏮️','اللي قبله',()=>vidMove(-1)),Z('🎞️','نوع ثاني',()=>{zoneClose();shoMenu()}),Z('🚪','خروج',zoneExit)]);
+ if(zone==='pic')return picMenu();if(isSho())return zm([Z('▶️','كمّل',zoneBack),Z('⏭️','اللي بعده',()=>vidMove(1)),zSos(),Z('⏮️','اللي قبله',()=>vidMove(-1)),Z('🎞️','نوع ثاني',()=>{zoneClose();shoMenu()}),Z('🚪','خروج',zoneExit)]);
  zm(zone==='q'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⬅️','الصفحة السابقة',()=>{qPrev();zoneOpen('q')}),Z('📑','السور',qSuras),Z('🔎','كبّر الخط',()=>qSize(1.15)),Z('🔍','صغّر الخط',()=>qSize(1/1.15)),Z('🚪','خروج',zoneExit)]
  :zone==='aud'?[Z('▶️','كمّل',zoneBack),zSos(),...(slept&&slept.k===aK?[Z('🌙','من وين نمت',()=>{const q=slept;slept=null;audOpen(q.k,q.i,q.t)})]:[]),Z('⏭️','الجاي',()=>audMove(1)),Z('⏮️','السابق',()=>audMove(-1)),Z('📑',aK==='story'?'اختار قصة':'اختار سورة',()=>audPick(aK)),Z('🔁','من البداية',()=>{try{sA.currentTime=aX().s||0}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
  :zone==='vid'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⏭️','الجاي',()=>vidMove(1)),Z('⏮️','السابق',()=>vidMove(-1)),Z('🔁','من البداية',()=>{try{yt.seekTo(0,true)}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
@@ -3185,7 +3206,7 @@ function recMenu(){mineNow=['mosad','sds','basit'].map(k=>({icon:'🎧',label:AU
 function storyMenu(){if(!vidsOf('story').length)return audOpen('story');mineNow=[{icon:'📚',label:'قصص الأنبياء',f:()=>audOpen('story')},...vidsOf('story').map(v=>({icon:'📚',label:v.n,f:()=>vidOpen(v)})),bk(()=>go('soul'))];go('mine')}
 
 /* فيديو يوتيوب داخل رمشة: للمسلسلات والروابط اللي تضيفها العائلة */
-const BUILT=[];
+const BUILT=[['شباب البومب ١٤','PLp8t9oGfE4VA2aDDhLIKU9bQ6MHs9jYQf'],['شباب البومب ١٢','PLp8t9oGfE4VA3BsJSJQFWbnu5_vmDoxB-'],['طاش ما طاش','PLNWps0NZqHmKhYoCjcXfHzc5EioXcUqQs'],['بتوقيت مكة','PLCCVtRHvn5fxE6Oo7fiBCoXPGtntn9cdq'],['باب الحارة ١','PL-DAUrBJxlftTNBWnWYuZxuUlIcZ1bBiz'],['ضيعة ضايعة','PLLCK2gut59nh9NgTtxbcoj09CdtYbfsx6'],['كوما · تركي','PLSdlTz-L8vmzai6dRNYapHPpML64iUCnH']].map(x=>({s:'ser',n:x[0],list:x[1]}));
 const SEC={ser:['📺','مسلسلات'],ram:['🌙','مسلسلات رمضان'],story:['📚','قصص ثانية'],rec:['🎧','تلاوات ثانية'],sho:['🎞️','مقاطع']};
 let vids=[];try{const j=JSON.parse(localStorage.eyesVids||'[]');if(Array.isArray(j))vids=j}catch(e){}
 let vPos={};try{vPos=JSON.parse(localStorage.eyesVpos||'{}')||{}}catch(e){}
@@ -3193,7 +3214,7 @@ const keepVids=()=>{try{localStorage.eyesVids=JSON.stringify(vids);return true}c
 function vidLink(t){t=t.trim();const l=t.match(/[?&]list=([\w-]{10,})/),v=t.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/);
  if(!/youtu\.?be/.test(t))return null;return l&&!/^(RD|WL|LL)/.test(l[1])?{list:l[1]}:v?{vid:v[1]}:null}
 function vidMenu(s){const L=vidsOf(s);if(L.length===1)return vidOpen(L[0]);mineNow=L.map(v=>({icon:SEC[s][0],label:v.n,f:()=>vidOpen(v)})).concat(bk(()=>s==='ram'?(vidsOf('ser').length?serMenu():watchMenu()):go(s==='story'||s==='rec'?'soul':'main')));go('mine')}
-function watchMenu(){const none=t=>{watchMenu();$('msg').textContent=t};mineNow=[Z('📺','مسلسلاتي',()=>vids.some(v=>v.s==='ser'||v.s==='ram')?serMenu():none('ما فيه مسلسلات لسه. الأهل يضيفونها من الإعدادات.')),Z('🎞️','مقاطع'+(clipNew().length?' · '+AR(clipNew().length)+' جديد':''),shoMenu),bk(()=>go('main'))];go('mine')}
+function watchMenu(){const none=t=>{watchMenu();$('msg').textContent=t};mineNow=[Z('📺','مسلسلاتي',()=>vidsOf('ser').length||vidsOf('ram').length?serMenu():none('ما فيه مسلسلات لسه. الأهل يضيفونها من الإعدادات.')),Z('🎞️','مقاطع'+(clipNew().length?' · '+AR(clipNew().length)+' جديد':''),shoMenu),bk(()=>go('main'))];go('mine')}
 function serMenu(){const r=vidsOf('ram'),L=vidsOf('ser');if(!L.length)return vidMenu('ram');mineNow=L.map(v=>({icon:'📺',label:v.n,f:()=>vidOpen(v)}));if(r.length)mineNow.push({icon:'🌙',label:'رمضان',f:()=>vidMenu('ram')});mineNow.push(bk(watchMenu));go('mine')}
 var yt=null,vNow=null,vErr=0,vTick,vWait;
 const ytApi=()=>window.YT&&YT.Player?Promise.resolve():new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();no()};document.head.append(s);setTimeout(no,12000)});
@@ -3204,7 +3225,7 @@ function ytBless(){try{if(yt&&yt.playVideo&&!vNow){yt.unMute();yt.playVideo();se
 async function ytPre(){const v=vids.find(x=>x.s==='ser'||x.s==='ram')||SHO[0];if(yt||vNow)return;try{await ytApi()}catch(e){return}if(!yt&&!vNow)ytMake(v,0,0,0)}
 setTimeout(()=>ytPre().catch(()=>{}),1500);
 async function vidOpen(v){if(v.s==='sho')v={...v,sh:0};zL=0;vNow=v;vErr=0;vBlk=false;vRe=0;zoneOpen('vid');vidMsg('لحظة، نفتح '+v.n+'...');
- const at=v.s==='sho'?{i:v.rnd?Math.floor(Math.random()*v.rnd):0,t:0}:vPos[vkey(v)]||{i:0,t:0},st=Math.max(0,Math.floor(at.t||0)-3);clearInterval(vTick);vTick=setInterval(vidSave,5000);
+ const at=v.s==='sho'?{i:v.ix=shRnd(v),t:0}:vPos[vkey(v)]||{i:0,t:0},st=Math.max(0,Math.floor(at.t||0)-3);clearInterval(vTick);vTick=setInterval(vidSave,5000);
  vidWatch(v);
  if(yt&&yt.loadVideoById){try{v.ids?yt.loadPlaylist(v.ids,0,0):v.list?yt.loadPlaylist({listType:'playlist',list:v.list,index:at.i||0,startSeconds:st}):yt.loadVideoById({videoId:v.vid,startSeconds:st});return}catch(e){}}
  try{await ytApi()}catch(e){if(vNow===v)vidMsg('ما قدرت أوصل ليوتيوب. تأكدوا من النت. للخروج: غمضتين طويلتين.');return}
@@ -3215,8 +3236,8 @@ function ytMake(v,ix,st,auto){
  f.src='https://www.youtube.com/embed'+(v.list?'?listType=playlist&list='+v.list+'&index='+ix+'&':v.ids?'/'+v.ids[0]+'?playlist='+v.ids.slice(1).join(',')+'&':'/'+v.vid+'?')+'enablejsapi=1&playsinline=1&autoplay='+auto+'&mute='+auto+'&rel=0&iv_load_policy=3&start='+st+'&origin='+encodeURIComponent(location.origin);
  $('vfr').innerHTML='';$('vfr').append(f);
  yt=new YT.Player(f,{events:{onReady:()=>{if(!vNow)return;try{yt.playVideo()}catch(e){}},
-  onStateChange:e=>{if(!vNow){if(e.data===1)yt.pauseVideo();return}if(e.data===1){vErr=0;if(vNow.s==='sho'&&!vNow.sh&&!vNow.vid){vNow.sh=1;try{yt.setLoop(true);if(vNow.list)yt.setShuffle(true)}catch(x){}}if(!yt.isMuted())vLoud=true;vidMsg(vBlk&&!vLoud?MUTED:'');if(menu==='zm'){yt.pauseVideo();return}if(!vBlk||vRe++<1)vidLoud()}if(e.data===0&&!vNow.list&&!vNow.ids){delete vPos[vkey(vNow)];zoneExit()}},
-  onError:()=>{if(!vNow)return;if(vNow.s==='sho'&&(vNow.vid||vErr>=5||vNow.list&&!vNow.sh))return shoFail();if((vNow.list||vNow.ids)&&++vErr<6){vidMsg('هذا المقطع ما يشتغل هنا، ننتقل للي بعده...');setTimeout(()=>{try{yt.nextVideo()}catch(e){}},900)}else vidMsg('صاحب هذا المقطع ما يسمح بتشغيله داخل رمشة. للخروج: غمضتين طويلتين.')}}})}
+  onStateChange:e=>{if(!vNow){if(e.data===1)yt.pauseVideo();return}if(e.data===0&&vNow.mix){shoGo(1);return}if(e.data===1){vErr=0;if(vNow.s==='sho'&&!vNow.sh&&!vNow.vid){vNow.sh=1;try{yt.setLoop(true);if(vNow.list&&!vNow.mix)yt.setShuffle(true)}catch(x){}}if(!yt.isMuted())vLoud=true;vidMsg(vBlk&&!vLoud?MUTED:'');if(menu==='zm'){yt.pauseVideo();return}if(!vBlk||vRe++<1)vidLoud()}if(e.data===0&&!vNow.list&&!vNow.ids){delete vPos[vkey(vNow)];zoneExit()}},
+  onError:()=>{if(!vNow)return;if(vNow.s==='sho'&&(vNow.mix||vNow.vid||vErr>=5||vNow.list&&!vNow.sh))return shoFail();if((vNow.list||vNow.ids)&&++vErr<6){vidMsg('هذا المقطع ما يشتغل هنا، ننتقل للي بعده...');setTimeout(()=>{try{yt.nextVideo()}catch(e){}},900)}else vidMsg('صاحب هذا المقطع ما يسمح بتشغيله داخل رمشة. للخروج: غمضتين طويلتين.')}}})}
 /* الآيباد ما يسمح بصوت الفيديو بدون لمسة: نبدأ صامت، ونحاول نفتح الصوت، ولو وقف نرجعه صامت بدل ما يعلّق */
 function vidLoud(){clearTimeout(vTry);if(vLoud&&!yt.isMuted())return;vTry=setTimeout(()=>{if(!vNow||menu==='zm')return;if(!yt.isMuted()){vLoud=true;return}
  yt.unMute();vTry=setTimeout(()=>{if(!vNow||menu==='zm')return;if(yt.getPlayerState()===1&&!yt.isMuted()){vLoud=true;vBlk=false;vidMsg('');return}vBlk=true;yt.mute();yt.playVideo();vidMsg(MUTED)},1200)},1200)}
@@ -3224,7 +3245,7 @@ function vidWatch(v){clearTimeout(vWait);vWait=setTimeout(()=>{if(vNow!==v||zone
  setTimeout(()=>{try{if(vNow===v&&zone==='vid'&&menu==='zone'&&!vBlk&&yt&&[-1,2,5].includes(yt.getPlayerState())){vBlk=true;vLoud=false;yt.mute();yt.playVideo()}}catch(e){}},3500)}
 function vidSave(){try{if(vNow&&!vLoud&&vBlk&&!yt.isMuted()){vLoud=true;vidMsg('')}}catch(e){}try{if(!vNow||vNow.s==='sho'||![1,2,3].includes(yt.getPlayerState()))return;const i=vNow.list?Math.max(0,yt.getPlaylistIndex()):0;vPos[vkey(vNow)]={i,t:Math.floor(yt.getCurrentTime())};localStorage.eyesVpos=JSON.stringify(vPos)}catch(e){}}
 function vidPlay(){try{yt.playVideo()}catch(e){}}
-function vidMove(d){zoneOpen('vid');try{d>0?yt.nextVideo():yt.previousVideo()}catch(e){}}
+function vidMove(d){zoneOpen('vid');if(isSho())return shoGo(d);try{d>0?yt.nextVideo():yt.previousVideo()}catch(e){}}
 function vidStop(){vidSave();clearInterval(vTick);clearTimeout(vWait);clearTimeout(vTry);vNow=null;try{yt.pauseVideo()}catch(e){}vidMsg('')}
 
 /* واجهة الأهل: إضافة المسلسلات بالرابط */
