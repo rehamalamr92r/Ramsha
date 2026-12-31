@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-8"><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-9"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رمشة | Ramsha</title>
 <meta name="description" content="تطبيق يساعد من لا يقدر يتكلم أو يتحرك على الكلام بغمضة عينه">
@@ -92,8 +92,8 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
   <div id="gl3"></div>
   <details class="in"><summary>إخفاء اللي ما يناسب المريض</summary><p>اضغطوا على الخيار ويختفي من قائمته، واضغطوا مرة ثانية ويرجع.</p><div id="hs" class="chips"></div></details>
   <details class="in"><summary>نقل الجمل لجهاز ثاني</summary><p class="chips"><button class="small" id="mout">أرسل الجمل</button><button class="small" id="min">استقبل من ملف</button></p><input type="file" id="mf" accept=".txt,text/plain" hidden></details></details>
- <details id="wd"><summary>ترفيهي: المسلسلات وتيك توك</summary>
-  <p>القرآن والتلاوات وقصص الأنبياء موجودة جاهزة وتشتغل بالغمض. المسلسلات من يوتيوب، وتحتاج لمسة وحدة على الفيديو عشان يفتح الصوت أول ما تشغلون رمشة.</p>
+ <details id="wd"><summary>ترفيهي: المسلسلات والمقاطع</summary>
+  <p>القرآن والتلاوات وقصص الأنبياء موجودة جاهزة وتشتغل بالغمض. المسلسلات والمقاطع من يوتيوب. و«المقاطع» فيها قنوات جاهزة، وتقدرون تضيفون أي قناة: اختاروا «مقاطع»، والصقوا معرّف القناة اللي يبدأ بـ UC.</p>
   <p>افتحوا قائمة الحلقات في يوتيوب، ثم مشاركة، ثم نسخ الرابط، والصقوه هنا. الأفضل من القناة الرسمية.</p>
   <div id="vs2" class="chips"></div>
   <div class="f"><input id="vname" maxlength="30" placeholder="الاسم، مثال: اسم المسلسل" aria-label="الاسم"><input id="vurl" type="url" dir="ltr" placeholder="https://youtube.com/playlist?list=..." aria-label="رابط يوتيوب"><button class="small" id="vadd">أضف</button></div>
@@ -111,7 +111,7 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
    <button class="small" id="gg">أضف قروب واتساب</button><div id="groups"></div>
    <p>الخطة المجانية ترسل لثلاث محادثات بس، والقروب ينحسب محادثة وحدة. فلو الأهل كثير، أضيفي قروب العايلة.</p></div>
   <div class="f"><b>تيليجرام: إرسال تلقائي ومجاني</b>
-   <p>1. في تيليجرام كلمي BotFather@ واكتبي ‎/newbot‎ والصقي هنا الرمز اللي يعطيك. لا تشاركينه مع أحد.<br>2. كل واحد من الأهل يفتح البوت ويضغط Start.<br>3. اضغطي «ابحث» وأضيفيهم.<br>4. بعدها أي صورة أو فيديو قصير (إلى 20 ميجا) أو رابط تيك توك أو يوتيوب يرسلونه للبوت يطلع في رمشة لحاله.</p>
+   <p>1. في تيليجرام كلمي BotFather@ واكتبي ‎/newbot‎ والصقي هنا الرمز اللي يعطيك. لا تشاركينه مع أحد.<br>2. كل واحد من الأهل يفتح البوت ويضغط Start.<br>3. اضغطي «ابحث» وأضيفيهم.<br>4. بعدها أي صورة أو فيديو قصير (إلى 20 ميجا) أو رابط يوتيوب يرسلونه للبوت يطلع في رمشة لحاله.</p>
    <input id="tok" type="password" autocomplete="off" placeholder="رمز البوت"><button class="small" id="scan">ابحث عن الأهل</button><div id="found"></div></div>
 </details>
  <details><summary>ربط جوال الأهل</summary>
@@ -131,7 +131,7 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
   <p><button class="small" id="vdel" hidden>احذف الصوت المسجل</button></p></details>
  <p class="note">صورة الكاميرا تتحلل داخل جوالك، ولا تنحفظ ولا تنرسل. هذا نموذج أولي، مو جهاز طبي. نص القرآن من مكتبة QUL، منقول كما هو. </p>
  <p class="note" style="text-align:center"><b>© 2026 رهام العمري، جميع الحقوق محفوظة</b><br>فكرة رمشة وتصميمها وكلامها</p>
- <details><summary>المصادر والتراخيص</summary><p class="note">تتبع العين: MediaPipe من Google (Apache 2.0). الباركود: QR Code Generator لـ Kazuhiko Arase (MIT). قائمة الكلمات: FrequencyWords لـ hermitdave (CC BY-SA 4.0). نص القرآن: مكتبة QUL. التلاوات والقصص: archive.org و mp3quran.net. المسلسلات والمقاطع: المشغّلات الرسمية ليوتيوب وتيك توك. الرسايل: Telegram Bot API و ntfy و GREEN-API. حقوق كل واحد لأصحابه، وحقوق رمشة تشمل اللي سويناه إحنا بس.</p></details>
+ <details><summary>المصادر والتراخيص</summary><p class="note">تتبع العين: MediaPipe من Google (Apache 2.0). الباركود: QR Code Generator لـ Kazuhiko Arase (MIT). قائمة الكلمات: FrequencyWords لـ hermitdave (CC BY-SA 4.0). نص القرآن: مكتبة QUL. التلاوات والقصص: archive.org و mp3quran.net. المسلسلات والمقاطع: المشغّلات الرسمية ليوتيوب. الرسايل: Telegram Bot API و ntfy و GREEN-API. حقوق كل واحد لأصحابه، وحقوق رمشة تشمل اللي سويناه إحنا بس.</p></details>
  <p id="err" style="color:#b3261e;font-weight:700"></p>
 </main>
 <main id="app" hidden>
@@ -163,7 +163,6 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
  <div id="zq" hidden><div id="qh"></div><div id="qt" lang="ar"></div><div id="qb"><i></i></div></div>
  <div id="zvid" hidden><div id="vfr"></div><div id="vm" hidden></div></div>
  <div id="zpic" hidden><img id="pimg" alt="" hidden><video id="pvid" playsinline hidden></video><div id="pcap"></div></div>
- <div id="zclip" hidden><div id="cfr"></div><video id="cvid" playsinline hidden></video><div id="cmsg" hidden></div></div>
  <div id="zaud" hidden><div id="ai"></div><div id="an"></div><div id="ap"><i></i></div><div id="ab" role="status"></div></div>
  <div id="ztas" hidden><div id="tt"></div><div id="tn"></div><div id="ts"></div><div id="tp2"><i></i></div></div>
  <div id="zh" hidden></div>
@@ -2575,18 +2574,18 @@ function tgCome(q){const m=q.message||{},p=byId(q.from.id)||(m.chat&&byId(m.chat
  comeShow(n+': أنا '+comeW(byId(q.from.id)?p:null))}
 async function comeShow(t){if(alarm)alarmStop();if(resting){resting=false;$('rest').hidden=true}go('main');inMenu([Z('✅','تمام',()=>go('main')),zSos()]);patience=3;
  inBox('💚 فيه أحد جاي',t);inNow={c:1};pauseTo=performance.now()+9000;beep(880,.2);await sayText(t);pauseTo=performance.now()+1500}
-const askV={};function tgIn(u,skip){if(u.callback_query)return skip||tgCome(u.callback_query);const m=u.message||u.my_chat_member;if(!m||!m.chat)return;const id=String(m.chat.id),p=people.find(x=>x.type==='tg'&&String(x.id)===id);
+function tgIn(u,skip){if(u.callback_query)return skip||tgCome(u.callback_query);const m=u.message||u.my_chat_member;if(!m||!m.chat)return;const id=String(m.chat.id),p=people.find(x=>x.type==='tg'&&String(x.id)===id);
  if(!p){const c=tgNew();c[id]=m.chat.title||[m.chat.first_name,m.chat.last_name].filter(Boolean).join(' ');try{localStorage.eyesNew=JSON.stringify(Object.fromEntries(Object.entries(c).slice(-60)))}catch(e){}return}
  if(skip||!u.message||m.from&&m.from.is_bot||/^\/\w+/.test(m.text||''))return;
  const who=m.chat.type&&m.chat.type!=='private'&&m.from?m.from.first_name||p.name:p.name,at=(m.date||Date.now()/1000)*1000;
  let t=(m.text||m.caption||(m.sticker?m.sticker.emoji:'')||'').trim(),kind='',a=null;const dm=(m.document||{}).mime_type||'',
   ph=m.photo&&m.photo.length?m.photo.filter(x=>Math.max(x.width||0,x.height||0)<=1600).pop()||m.photo[0]:/^image\/(jpe?g|png|webp|gif)/.test(dm)?m.document:null,vd=m.video||m.video_note||m.animation||(/^video\//.test(dm)?m.document:null);
- const aq=askV[id],pend=vd&&vd.file_size<=2e7&&aq&&at-aq.t<864e5&&aq.q.length?aq.q.shift():null;
- if(vd&&!(vd.file_size>2e7)&&(pend||/تيك ?توك|tik ?tok/i.test(t))){kind='مقطع';a={clip:1};const y=pend&&clips.includes(pend)?pend:null;if(y){delete y.t;y.d0=y.d;Object.assign(y,{f:vd.file_id,d:at,s:0})}else if(!clips.some(z=>z.u===vd.file_unique_id))clips.push({f:vd.file_id,u:vd.file_unique_id,n:who,id,d:at});clipKeep()}
- else if(vd){if(vd.file_size>2e7){kind='فيديو طويل ما انفتح هنا، وطلبنا منه يرسله أقصر';sendTo(p,'الفيديو كبير على رمشة (أكثر من 20 ميجا). أرسلوه أقصر أو بجودة أقل، وبيطلع على طول.')}else{kind='فيديو';a=picAdd({f:vd.file_id,u:vd.file_unique_id,k:'v',n:who,id,d:at,c:t,...((vd.thumbnail||vd.thumb)?{th:(vd.thumbnail||vd.thumb).file_id}:{})})}}
+ if(vd){if(vd.file_size>2e7){kind='فيديو طويل ما انفتح هنا، وطلبنا منه يرسله أقصر';sendTo(p,'الفيديو كبير على رمشة (أكثر من 20 ميجا). أرسلوه أقصر أو بجودة أقل، وبيطلع على طول.')}else{kind='فيديو';a=picAdd({f:vd.file_id,u:vd.file_unique_id,k:'v',n:who,id,d:at,c:t,...((vd.thumbnail||vd.thumb)?{th:(vd.thumbnail||vd.thumb).file_id}:{})})}}
  else if(ph){kind='صورة';a=picAdd({f:ph.file_id,u:ph.file_unique_id,k:'p',n:who,id,d:at,c:t})}
  else if(m.voice||m.audio||m.document){kind=m.document?'ملف':'تسجيل صوتي';sendTo(p,'رمشة تعرض الرسايل المكتوبة والصور والفيديوهات القصيرة. وصلها إنكم أرسلتوا '+kind+'، وما تقدر تفتحه من رمشة.')}
- const lk=t.match(/https?:\/\/[^\s]+/g)||[],cl=lk.filter(x=>isClip(x));if(cl.length){for(const x of cl){clipAdd(x,who,id,at).then(o=>{if(o&&o.t){const q=askV[id]=askV[id]||{t:0,q:[],m:0};q.t=at;if(!q.q.includes(o))q.q.push(o);if(Date.now()-q.m>216e5){q.m=Date.now();sendTo(p,'وصل المقطع ✓ وبيطلع في خانة «تيك توك».\nبس الآيباد يمنع صوت تيك توك بدون لمسة. عشان يطلع بالصوت: من تيك توك اضغطوا مشاركة، ثم «حفظ الفيديو»، وأرسلوا الفيديو هنا، ويحل محل الرابط.')}}if(!o)sendTo(p,'ما قدرت رمشة تفتح هذا الرابط. افتحوه في المتصفح وانسخوا الرابط الطويل اللي فيه كلمة video، أو احفظوا المقطع وأرسلوه فيديو.')});t=t.replace(x,'').replace(/ {2,}/g,' ').trim()}kind=kind||'مقطع';a=a||{clip:1}}
+ const lk=t.match(/https?:\/\/[^\s]+/g)||[],cut=x=>{t=t.replace(x,'').replace(/ {2,}/g,' ').trim()},tt=lk.filter(isTT);
+ if(tt.length){tt.forEach(cut);kind=kind||'رابط تيك توك';sendTo(p,'روابط تيك توك ما تشتغل في رمشة. من تيك توك اضغطوا مشاركة، ثم «حفظ الفيديو»، وأرسلوا الفيديو نفسه هنا. أو أرسلوا رابط مقطع من يوتيوب.')}
+ const cl=lk.filter(x=>isClip(x));if(cl.length){for(const x of cl){clipAdd(x,who,id,at);cut(x)}kind=kind||'مقطع';a=a||{clip:1}}
  if(m.media_group_id&&a&&a.pic){const l=inbox[inbox.length-1];if(l&&l.g===m.media_group_id&&l.id===id){l.gn=(l.gn||1)+1;l.a.m=(l.a.m||[]).concat(a.pic);if(inNow&&inNow.ref&&inNow.id===id)inNow.ref();l.gv=l.gv||a.k!=='p';l.t='أرسل لك '+(l.gv?AR(l.gn)+' صور وفيديوهات':l.gn===2?'صورتين':AR(l.gn)+' صور')+(t?'. '+t:l.gc?'. '+l.gc:'');l.gc=l.gc||t;inKeep();return}}
  const tx=[kind?'أرسل لك '+kind:'',t].filter(Boolean).join('. ');if(!tx)return;
  const x={n:who,id,t:tx,d:at,r:0,...(a?{a}:{}),...(m.media_group_id?{g:m.media_group_id,gc:t,gv:!!a&&a.k!=='p'}:{})};
@@ -2606,11 +2605,11 @@ let pics=[],clips=[],pL=[],pI=0,cI=0;try{const j=JSON.parse(localStorage.eyesPic
 const picKeep=()=>{while(pics.length>1500){const k=pics.findIndex(x=>!x.h);if(k<0)break;pics.splice(k,1)}try{localStorage.eyesPics=JSON.stringify(pics)}catch(e){}},clipKeep=()=>{clips=clips.slice(-300);try{localStorage.eyesClips=JSON.stringify(clips)}catch(e){}};
 function picAdd(x){const o=pics.find(y=>y.u===x.u);if(!o){pics.push(x);picKeep()}return{pic:x.u,k:x.k}}
 /* الصورة نفسها داخل الرسالة */
-function mThumb(m,big){const F=document.createDocumentFragment();if(!m.a)return F;if(m.a.clip){const d=document.createElement('div');d.className='mt c';d.onclick=e=>{e.stopPropagation();clipOpen(m)};F.append(d);return F}
+function mThumb(m,big){const F=document.createDocumentFragment();if(!m.a)return F;if(m.a.clip){const d=document.createElement('div');d.className='mt c';d.onclick=e=>{e.stopPropagation();famOpen(m)};F.append(d);return F}
  for(const u of[m.a.pic,...(m.a.m||[])].slice(0,big?1:4)){const x=pics.find(y=>y.u===u);if(!x)continue;const d=document.createElement('div');d.className='mt'+(x.k==='v'?' v':'');d.onclick=e=>{e.stopPropagation();mSee(m,u)};const f=x.k==='v'?x.th:x.f;
   if(f)tgFile(f).then(v=>{const I=new Image();I.alt=x.k==='v'?'فيديو':'صورة';I.onload=()=>{const b=$('inb'),end=b.scrollTop+b.clientHeight>=b.scrollHeight-40;d.append(I);if(end&&!big)b.scrollTop=b.scrollHeight};I.src=v}).catch(()=>{});F.append(d)}return F}
 const mSee=(m,u)=>{const L=pics.filter(x=>x.id===m.id).sort((a,b)=>b.d-a.d);picOpen(L,Math.max(0,L.findIndex(x=>x.u===(u||m.a.pic))))};
-const mOpen=m=>m.a.clip?Z('📱','شوف المقطع',()=>clipOpen(m)):Z('🖼️',/فيديو/.test(m.t)?'شوف الفيديو':'شوف الصورة',()=>mSee(m));
+const mOpen=m=>m.a.clip?Z('🎞️','شوف المقطع',()=>famOpen(m)):Z('🖼️',/فيديو/.test(m.t)?'شوف الفيديو':'شوف الصورة',()=>mSee(m));
 const fUrl={};async function tgFile(f){const c=fUrl[f];if(c&&Date.now()-c.t<27e5)return c.u;const ac3=new AbortController(),tm=setTimeout(()=>ac3.abort(),15000);try{const j=await(await fetch('https://api.telegram.org/bot'+token+'/getFile',{method:'POST',body:new URLSearchParams({file_id:f}),signal:ac3.signal})).json();if(!j.ok)throw 0;const u='https://api.telegram.org/file/bot'+token+'/'+j.result.file_path;fUrl[f]={u,t:Date.now()};return u}finally{clearTimeout(tm)}}
 const picNew=()=>pics.filter(x=>!x.s);
 function picsMenu(){gate(()=>{const n=picNew(),S=L=>L.slice().sort((a,b)=>b.d-a.d),V=pics.filter(x=>x.k==='v'),P=pics.filter(x=>x.k!=='v'),H=pics.filter(x=>x.h),W=[...new Set(pics.map(x=>x.n))],c=L=>L.length?' · '+AR(L.length):'',
@@ -2637,37 +2636,16 @@ async function restBg(){const R=$('rest');if(!cfg.rb||!token){R.className='';R.s
  try{const u=await tgFile(cfg.rb);if(!resting||R.dataset.u===u&&R.classList.contains('bg'))return;const im=new Image();im.onload=()=>{R.dataset.u=u;R.style.backgroundImage='url("'+u+'")';R.classList.add('bg')};im.src=u}catch(e){}}
 setInterval(()=>{if(resting)restBg()},6e5);
 
-/* مقاطع تيك توك ويوتيوب القصيرة: المشغّل الرسمي داخل رمشة، والغمض يبقى عندنا */
-const isClip=u=>/^https?:\/\/([\w-]+\.)*tiktok\.com\//i.test(u)||!!vidLink(u)&&!!vidLink(u).vid;
-async function clipId(u){let m;if(!/tiktok\.com/i.test(u)){const l=vidLink(u);return l&&l.vid?{y:l.vid}:null}if(m=u.match(/\/(?:video|photo|v|embed(?:\/v2)?|player\/v1)\/(\d{8,})/))return{t:m[1]};
- const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);try{const j=await(await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent(u),{signal:c.signal})).json(),x=String(j.embed_product_id||'').match(/^\d{8,}$/)||((j.html||'').match(/data-video-id="(\d{8,})"/)||(j.html||'').match(/\/(?:video|photo)\/(\d{8,})/)||[]).slice(1);return x&&x[0]?{t:x[0]}:null}catch(e){return null}finally{clearTimeout(tm)}}
-async function clipAdd(u,n,id,d){const k=await clipId(u);if(!k)return null;const o=clips.find(x=>k.t?x.t===k.t:x.y===k.y);if(o)return o;const x={...k,n,id,d:d||Date.now()};clips.push(x);clipKeep();return x}
-let cL=[],cF=null,cSt=-1,cBad=0,cW=0,cU=0,cLoud=false,cSnd=true,cTk=0;
-const clipNew=()=>clips.filter(x=>!x.s),cMsg=t=>{$('cmsg').textContent=t;$('cmsg').hidden=!t};
-function cSay(type,value){if(cL[cI]&&cL[cI].f){const V=$('cvid');if(type==='pause')V.pause();else if(type==='play'&&V.src)cvGo(cTk);return}if(!cF||!cF.contentWindow)return;try{if(cL[cI].t)cF.contentWindow.postMessage({'x-tiktok-player':true,type,...(value===undefined?{}:{value})},'*');else cF.contentWindow.postMessage(JSON.stringify({event:'command',func:{play:'playVideo',pause:'pauseVideo',mute:'mute',unMute:'unMute'}[type],args:[]}),'*')}catch(e){}}
-function clipOpen(m){cL=[...mix(clips.filter(x=>!x.s)),...mix(clips.filter(x=>x.s))];if(!cL.length){zone?zoneBack():go('main');$('msg').textContent='المقطع لسه ما وصل. جربي بعد شوي.';return}if(zone&&zone!=='clip')zoneClose();if(m){const y=cL.findIndex(x=>x.id===m.id&&(x.d===m.d||x.d0===m.d));if(y>0)cL.unshift(...cL.splice(y,1))}const k=0;cBad=0;zL=0;zoneOpen('clip');clipShow(Math.max(0,k))}
-const mix=L=>{for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]]}return L},cHead=x=>'من '+x.n+(cL.length>1?' · '+AR(cI+1)+' من '+AR(cL.length):' · ما فيه إلا مقطع واحد');
-function clipPlayF(x,me){const V=$('cvid');V.hidden=false;$('cfr').hidden=true;$('cfr').innerHTML='';cF=null;V.muted=false;V.onplaying=()=>{if(me===cTk)clipState(1)};V.onended=()=>{if(me===cTk)clipState(0)};V.onerror=()=>{if(me===cTk){delete fUrl[x.f];clipFail()}};
- clipGuard();tgFile(x.f).then(u=>{if(me!==cTk||zone!=='clip')return;V.src=u;if(menu==='zone')cvGo(me)}).catch(()=>{if(me===cTk)clipFail()})}
-function cvGo(me){const V=$('cvid');V.play().catch(e=>{if(me!==cTk||e.name!=='NotAllowedError')return;V.muted=true;V.play().catch(()=>{})})}
-function clipShow(k){const L0=cL.length;if(k>=L0&&L0>2){const z=cL[L0-1];mix(cL);if(cL[0]===z)cL.push(cL.shift());k=0}const L=cL.length;cI=(k+L)%L;const x=cL[cI],me=++cTk,CV=$('cvid');CV.onerror=CV.onplaying=CV.onended=null;CV.pause();if(CV.src){CV.removeAttribute('src');CV.load()}CV.hidden=true;$('cfr').hidden=false;clearTimeout(cW);clearTimeout(cU);cSt=-1;cLoud=false;$('cmsg').className='';cMsg(cHead(x)+' · لحظة...');if(x.f)return clipPlayF(x,me);
- const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.title='مقطع';
- f.src=x.t?'https://www.tiktok.com/player/v1/'+x.t+'?autoplay=1&muted=1&rel=0&controls=0&fullscreen_button=0&native_context_menu=0&music_info=0&description=0&loop=0':'https://www.youtube.com/embed/'+x.y+'?enablejsapi=1&playsinline=1&autoplay=1&mute=1&rel=0&controls=0&origin='+encodeURIComponent(location.origin);
- f.onload=()=>{if(me===cTk&&!x.t)try{f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}','*')}catch(e){}};$('cfr').innerHTML='';$('cfr').append(f);cF=f;clipGuard()}
-/* الحارس: ما بدأ خلال 12 ثانية؟ ننتقل للي بعده، ولو تعطلت 3 ورا بعض نطلع لحالنا */
-function clipGuard(){clearTimeout(cW);const me=cTk;cW=setTimeout(()=>{if(me!==cTk||zone!=='clip'||menu!=='zone')return;if(cSt!==1)clipFail()},12000)}
-function clipFail(){clearTimeout(cW);if(zone!=='clip'||menu!=='zone')return;if(++cBad>=Math.min(3,cL.length)){zoneExit();$('msg').textContent='ما اشتغلت المقاطع، تأكدوا من النت.';pauseTo=performance.now()+1500;return}cMsg('هذا المقطع ما اشتغل، ننتقل للي بعده...');const me=cTk;setTimeout(()=>{if(me===cTk&&zone==='clip'&&menu==='zone')clipShow(cI+1)},1200)}
-addEventListener('message',e=>{if(!cF||e.source!==cF.contentWindow||zone!=='clip')return;let d=e.data;if(typeof d==='string')try{d=JSON.parse(d)}catch(x){return}if(!d)return;
- if(d['x-tiktok-player']){if(d.type==='onPlayerReady'&&menu==='zone')cSay('play');if(d.type==='onStateChange')clipState(+d.value);if(d.type==='onMute'&&d.value===false&&!cSnd){cSnd=true;cMsg('')}if(d.type==='onPlayerError'||d.type==='onError'){const c=(d.value&&d.value.errorCode)||0;if(c===3002){cSay('mute');cSay('play')}else clipFail()}}
- else if(d.event==='onReady'){if(menu==='zone')cSay('play')}else if(d.event==='onError')clipFail();else if((d.event==='infoDelivery'||d.event==='initialDelivery')&&d.info&&typeof d.info.playerState==='number')clipState(d.info.playerState)});
-function clipState(v){if(v===cSt&&v!==1)return;const was=cSt;cSt=v;const x=cL[cI];
- if(v===1){clearTimeout(cW);cBad=0;if(!x.s){x.s=1;clipKeep()}if(menu!=='zone'){cSay('pause');return}if(was!==1){const me=cTk;$('cmsg').className='sm';cMsg(cHead(x)+(cSnd||x.f?'':' · 🔇'));setTimeout(()=>{if(me===cTk&&cSt===1)cMsg('')},5000);if(cSnd&&!x.f){clearTimeout(cU);if(!cLoud){cLoud=true;cU=setTimeout(()=>{if(me===cTk&&menu==='zone')cSay('unMute')},500)}}}}
- else if(v===2&&menu==='zone'&&cLoud&&cSnd){cSnd=false;cSay('mute');cSay('play');clipGuard()}
- else if(v===0&&menu==='zone')clipShow(cI+1)}
-const clipMove=d=>clipShow(cI+d);
-function clipPause(){cSay('pause')}function clipPlay(){cSay('play');if(cSt!==1)clipGuard()}
-function clipStop(){cTk++;clearTimeout(cW);clearTimeout(cU);cF=null;$('cfr').innerHTML='';const V=$('cvid');V.onerror=V.onplaying=V.onended=null;V.pause();V.removeAttribute('src');V.load();cMsg('');setTimeout(fixAc,200)}
-function clipMenu(){const x=cL[cI],p=byId(x.id);zm([Z('▶️','كمّل',zoneBack),zSos(),Z('⏮️','اللي قبله',()=>{zoneOpen('clip');clipShow(cI-1)}),...(p?[Z('😊','رد سريع',()=>quick(p))]:[]),Z('🗑️','احذفه',()=>{clips=clips.filter(y=>y!==x);clipKeep();cL=cL.filter(y=>y!==x);if(!cL.length)return zoneExit();zoneOpen('clip');clipShow(cI)}),Z('🚪','خروج',zoneExit)])}
+/* مقاطع يوتيوب القصيرة. قائمة UUSH هي «شورتس القناة» وتتجدد لحالها */
+const SHO=[['😂','ضحك · مستر بين','kAGrHCLFmlK3H2kd6isipg'],['🍰','طبخ · عبير الصغير','goKH0e1n5II305aJamUnWA'],['🐱','حيوانات · The Dodo','INb0wqPz-A0dV9nARjJlOQ'],['🌍','طبيعة · BBC Earth','wmZiChSryoWQCZMIQezgTg'],['🔬','عالمنا · ناشونال جيوغرافيك أبوظبي','LiTe0aOHShx7hXGyqZ9UIw'],['🕌','دينية · عمر عبدالكافي','KUOmGXE9Ytlc2EzpGqimtw']].map(x=>({s:'sho',ic:x[0],n:x[1],list:'UUSH'+x[2],rnd:15}));
+const isSho=()=>zone==='vid'&&!!vNow&&vNow.s==='sho',isClip=u=>!!vidLink(u)&&!!vidLink(u).vid,isTT=u=>/^https?:\/\/([\w-]+\.)*tiktok\.com\//i.test(u);
+{const f=clips.filter(x=>x.f);for(const x of f)if(!pics.some(y=>y.u===x.u||y.f===x.f))pics.push({f:x.f,u:x.u||x.f,k:'v',n:x.n,id:x.id,d:x.d,c:''});const n=clips.length;clips=clips.filter(x=>x.y);if(f.length)picKeep();if(n!==clips.length)clipKeep()}
+function clipAdd(u,n,id,d){const l=vidLink(u);if(!l||!l.vid)return null;const o=clips.find(x=>x.y===l.vid);if(o)return o;const x={y:l.vid,n,id,d};clips.push(x);clipKeep();return x}
+const clipNew=()=>clips.filter(x=>!x.s);
+function famOpen(m){const L=clips.slice().sort((a,b)=>(a.s?1:0)-(b.s?1:0)||b.d-a.d);if(m){const y=L.findIndex(x=>x.id===m.id&&x.d===m.d);if(y>=0)L.unshift(...L.splice(y,1));else{zone?zoneBack():go('main');$('msg').textContent='هذا المقطع ما يشتغل هنا.';return}}
+ if(zone&&zone!=='vid')zoneClose();clips.forEach(x=>x.s=1);clipKeep();vidOpen({s:'sho',n:'من أهلي',ids:L.map(x=>x.y)})}
+function shoFail(){const v=vNow;if(!v||zone!=='vid')return;if(v.list&&/^UUSH/.test(v.list)&&!v.sh&&!v.fb){v.fb=1;v.list='UU'+v.list.slice(4);vErr=0;try{yt.loadPlaylist({listType:'playlist',list:v.list,index:0})}catch(e){}vidWatch(v);return}zoneClose();shoMenu();$('msg').textContent='«'+v.n+'» ما اشتغل الحين. فيه أنواع ثانية.'}
+function shoMenu(){const n=clipNew().length;mineNow=[...(clips.length?[Z('💌','من أهلي'+(n?' · '+AR(n)+' جديد':''),()=>famOpen())]:[]),...vids.filter(v=>v.s==='sho').map(v=>Z('🎞️',v.n,()=>vidOpen(v))),...SHO.map(v=>Z(v.ic,v.n,()=>vidOpen(v))),bk(watchMenu)];go('mine')}
 
 /* متى نعرضها: عيونها مفتوحة 5 ثواني، وما هي وسط كتابة أو اختيار أو قراءة قرآن أو تسبيح */
 function inTick(){const n=unread().length,now=performance.now(),pr=prP.length&&prPos()?'🕌 حان وقت صلاة '+prNames():'',ms=!n?'':n===1?'💌 رسالة جديدة':n===2?'💌 رسالتين جديدة':'💌 '+AR(n)+' رسايل جديدة';
@@ -2914,7 +2892,7 @@ function report(off=0){
 /* وقت كل شي تستمتع فيه، بالدقايق */
 let enj={},rate=[];try{enj=JSON.parse(localStorage.eyesEnj||'{}')||{}}catch(e){}try{rate=JSON.parse(localStorage.eyesRate||'[]')||[]}catch(e){}
 const ENJ={q:'📖 قراءة القرآن',rec:'🎧 سماع القرآن',story:'📚 قصص القرآن',vid:'📺 المسلسلات',clip:'📱 المقاطع',pic:'🖼️ الصور والفيديوهات',tas:'📿 المسبحة'};
-setInterval(()=>{if(!zone||menu!=='zone'||resting||alarm||performance.now()-seen>5000)return;const k=zone==='aud'?(aK==='story'?'story':'rec'):zone;enj[k]=(enj[k]||0)+1;try{localStorage.eyesEnj=JSON.stringify(enj)}catch(e){}},60000);
+setInterval(()=>{if(!zone||menu!=='zone'||resting||alarm||performance.now()-seen>5000)return;const k=zone==='aud'?(aK==='story'?'story':'rec'):isSho()?'clip':zone;enj[k]=(enj[k]||0)+1;try{localStorage.eyesEnj=JSON.stringify(enj)}catch(e){}},60000);
 const RATE=[['😄','ممتاز',5],['🙂','زين',4],['😐','عادي',3],['😕','مو مرة',2],['😞','تعبني',1]];
 let rAsk='';
 /* سؤال مرة في الأسبوع بعد ما تفتح رمشة */
@@ -3068,7 +3046,7 @@ $('rest').onclick=wake;
 /* النوم: عيون مغمضة 10 ثواني في القوائم = راحة. الصوتيات: نص ساعة بدون ما تفتح عيونها، ويرجع للمكان اللي غمضت عنده */
 let openT=0,slpP=null,slept=null;
 function sleepNow(){const p=zone==='aud'&&slpP,k=aK;if(zone)zoneClose();if(p&&p.k===k){aPos[k]={i:p.i,t:p.t};try{localStorage.eyesApos=JSON.stringify(aPos)}catch(e){}}wakes=[];rest();shut=openAt=0;beeped=fired=false;bar(0)}
-let zL=0;const zMove=(d,q)=>zone==='pic'?picMove(d,q):clipMove(d,q);
+let zL=0;const zMove=(d,q)=>{if(zone==='pic')return picMove(d,q);if(!q)try{yt.nextVideo()}catch(e){}};
 let shut=0,openAt=0,beeped=false,fired=false,target=0,seen=0,lost=false,back1=0;
 const bar=p=>$('hold').firstChild.style.width=p*100+'%';
 function step(score,face,now){
@@ -3085,7 +3063,7 @@ function step(score,face,now){
   openAt=0;if(!shut){shut=now;beeped=fired=false;target=now-moved<250?prev:i}
   const held=now-shut,need=cfg.blink*1000;bar(Math.min(1,held/need));
   if(resting||alarm){if(held>=need&&!beeped){beeped=true;beep(700,.1);if(alarm==='count'){fired=true;useAdd('p');useAdd('b');alarmStop()}}return}
-  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic'||zone==='clip')&&beeped&&!fired&&held>=need*2.25){fired=true;beep(440,.3);zoneMenu()}if(zone!=='aud'&&held>180000)sleepNow();return}
+  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic'||isSho())&&beeped&&!fired&&held>=need*2.25){fired=true;beep(440,.3);zoneMenu()}if(zone!=='aud'&&held>180000)sleepNow();return}
   if(held>=10000&&mode!=='show'){sleepNow();return}
   if(held>=need&&!beeped){beeped=true;beep();const it=items()[target];if(mode==='show'){fired=true;next()}else if(!kb()&&it&&(RED.includes(it.say)||it.icon==='🚨')){fired=true;pick(target)}}
   if(beeped&&!fired&&held>=need*2.25){fired=true;if(kb()){beep(440,.3);del();pauseTo=now+450}else{beep(520,.12);setTimeout(()=>beep(330,.22),140);const L=items().length;i=prev=(target-1+L)%L;moved=now;stepB=1;useAdd('b');mark()}}
@@ -3095,7 +3073,7 @@ function step(score,face,now){
    if(resting){const long=openAt-shut;if(beeped&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);$('dots').textContent='●'.repeat(wakes.length)}else if(long>=3500){wakes=[];$('dots').textContent=''}
     shut=openAt=0;beeped=fired=false;bar(0);if(wakes.length>=2)wake();return}
    if(zone&&menu!=='zm'){const long=openAt-shut,b=beeped,f=fired;shut=openAt=0;beeped=fired=false;bar(0);if(b)active=now;
-    if(zone==='q'){if(b&&!f)qNext()}else if(zone==='pic'||zone==='clip'){if(b&&!f&&long<3500){if(now-long-zL<1500){zL=0;zMove(-1,1);zoneMenu()}else{zL=now;zMove(1)}}}else if(b&&!f&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);if(wakes.length>=2){wakes=[];zoneMenu()}}else if(long>=3500)wakes=[];return}
+    if(zone==='q'){if(b&&!f)qNext()}else if(zone==='pic'||isSho()){if(b&&!f&&long<3500){if(now-long-zL<1500){zL=0;zMove(-1,1);zoneMenu()}else{zL=now;zMove(1)}}}else if(b&&!f&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);if(wakes.length>=2){wakes=[];zoneMenu()}}else if(long>=3500)wakes=[];return}
    if(beeped)active=now;const choose=beeped&&!fired;if(stepB){stepB=0;moved=now+cfg.speed*500}shut=openAt=0;beeped=fired=false;bar(0);if(choose)pick(target)}
  }
  if(resting||alarm)return;
@@ -3113,16 +3091,16 @@ const QS=[["الفاتحة",7],["البقرة",286],["آل عمران",200],["ا
    vid = فيديو أو تلاوة، tas = مسبحة: غمضتين طويلتين = القائمة، عشان تقدر تسمع وعيونها مغمضة */
 let zone='',zmNow=[],zRest=0;
 const Z=(icon,label,f)=>({icon,label,f});
-const ZS=['q','vid','tas','aud','pic','clip'];
-function zoneOpen(z){inHide();zone=z;menu='zone';wakes=[];$('grid').hidden=true;for(const k of ZS)$('z'+k).hidden=k!==z;$('zh').hidden=false;$('zh').textContent=z==='q'?'غمضة طويلة: الصفحة الجاية · أطول، لين الصفارة الثانية: القائمة':z==='pic'||z==='clip'?'غمضة طويلة: الجاي · غمضتين ورا بعض: القائمة':'للقائمة: غمضتين طويلتين ورا بعض';$('msg').textContent='';pauseTo=performance.now()+600;active=performance.now()}
+const ZS=['q','vid','tas','aud','pic'];
+function zoneOpen(z){inHide();zone=z;menu='zone';wakes=[];$('grid').hidden=true;for(const k of ZS)$('z'+k).hidden=k!==z;$('zh').hidden=false;$('zh').textContent=z==='q'?'غمضة طويلة: الصفحة الجاية · أطول، لين الصفارة الثانية: القائمة':z==='pic'||isSho()?'غمضة طويلة: الجاي · غمضتين ورا بعض: القائمة':'للقائمة: غمضتين طويلتين ورا بعض';$('msg').textContent='';pauseTo=performance.now()+600;active=performance.now()}
 function zoneHide(){for(const k of ZS)$('z'+k).hidden=true;$('zh').hidden=true;$('grid').hidden=false}
-function zoneClose(){if(menu==='zone')menu='main';if(zone==='vid')vidStop();if(zone==='aud')audStop();if(zone==='pic')picStop();if(zone==='clip')clipStop();clearInterval(tasT);zone='';zoneHide()}
-function zoneBack(){const z=zone;if(!z)return go('soul');zoneOpen(z);if(z==='vid')vidPlay();if(z==='pic')picShow(pI);if(z==='clip')clipPlay();if(z==='aud')audPlay();if(z==='tas')tasRun();if(z==='q')qRender()}
+function zoneClose(){if(menu==='zone')menu='main';if(zone==='vid')vidStop();if(zone==='aud')audStop();if(zone==='pic')picStop();clearInterval(tasT);zone='';zoneHide()}
+function zoneBack(){const z=zone;if(!z)return go('soul');zoneOpen(z);if(z==='vid')vidPlay();if(z==='pic')picShow(pI);if(z==='aud')audPlay();if(z==='tas')tasRun();if(z==='q')qRender()}
 const zoneExit=()=>{zoneClose();go('main')};
 const zSos=()=>Z('🚨','طوارئ',()=>{zoneClose();alarmCount('sos')});
-const zPause=()=>{if(zone==='vid'){vidSave();try{yt.pauseVideo()}catch(e){}}if(zone==='aud')audStop();if(zone==='pic')$('pvid').pause();if(zone==='clip')clipPause()};
+const zPause=()=>{if(zone==='vid'){vidSave();try{yt.pauseVideo()}catch(e){}}if(zone==='aud')audStop();if(zone==='pic')$('pvid').pause();};
 function zoneMenu(){zPause();clearInterval(tasT);
- if(zone==='pic')return picMenu();if(zone==='clip')return clipMenu();
+ if(zone==='pic')return picMenu();if(isSho())return zm([Z('▶️','كمّل',zoneBack),zSos(),Z('⏮️','اللي قبله',()=>vidMove(-1)),Z('🎞️','نوع ثاني',()=>{zoneClose();shoMenu()}),Z('🚪','خروج',zoneExit)]);
  zm(zone==='q'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⬅️','الصفحة السابقة',()=>{qPrev();zoneOpen('q')}),Z('📑','السور',qSuras),Z('🔎','كبّر الخط',()=>qSize(1.15)),Z('🔍','صغّر الخط',()=>qSize(1/1.15)),Z('🚪','خروج',zoneExit)]
  :zone==='aud'?[Z('▶️','كمّل',zoneBack),zSos(),...(slept&&slept.k===aK?[Z('🌙','من وين نمت',()=>{const q=slept;slept=null;audOpen(q.k,q.i,q.t)})]:[]),Z('⏭️','الجاي',()=>audMove(1)),Z('⏮️','السابق',()=>audMove(-1)),Z('📑',aK==='story'?'اختار قصة':'اختار سورة',()=>audPick(aK)),Z('🔁','من البداية',()=>{try{sA.currentTime=aX().s||0}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
  :zone==='vid'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⏭️','الجاي',()=>vidMove(1)),Z('⏮️','السابق',()=>vidMove(-1)),Z('🔁','من البداية',()=>{try{yt.seekTo(0,true)}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
@@ -3208,43 +3186,43 @@ function storyMenu(){if(!vidsOf('story').length)return audOpen('story');mineNow=
 
 /* فيديو يوتيوب داخل رمشة: للمسلسلات والروابط اللي تضيفها العائلة */
 const BUILT=[];
-const SEC={ser:['📺','مسلسلات'],ram:['🌙','مسلسلات رمضان'],story:['📚','قصص ثانية'],rec:['🎧','تلاوات ثانية']};
+const SEC={ser:['📺','مسلسلات'],ram:['🌙','مسلسلات رمضان'],story:['📚','قصص ثانية'],rec:['🎧','تلاوات ثانية'],sho:['🎞️','مقاطع']};
 let vids=[];try{const j=JSON.parse(localStorage.eyesVids||'[]');if(Array.isArray(j))vids=j}catch(e){}
 let vPos={};try{vPos=JSON.parse(localStorage.eyesVpos||'{}')||{}}catch(e){}
 const keepVids=()=>{try{localStorage.eyesVids=JSON.stringify(vids);return true}catch(e){return false}},vkey=v=>v.list||v.vid,vidsOf=s=>vids.filter(v=>v.s===s).concat(BUILT.filter(v=>v.s===s));
 function vidLink(t){t=t.trim();const l=t.match(/[?&]list=([\w-]{10,})/),v=t.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/);
  if(!/youtu\.?be/.test(t))return null;return l&&!/^(RD|WL|LL)/.test(l[1])?{list:l[1]}:v?{vid:v[1]}:null}
 function vidMenu(s){const L=vidsOf(s);if(L.length===1)return vidOpen(L[0]);mineNow=L.map(v=>({icon:SEC[s][0],label:v.n,f:()=>vidOpen(v)})).concat(bk(()=>s==='ram'?(vidsOf('ser').length?serMenu():watchMenu()):go(s==='story'||s==='rec'?'soul':'main')));go('mine')}
-function watchMenu(){const cn=clipNew().length,none=t=>{watchMenu();$('msg').textContent=t};mineNow=[Z('📺','مسلسلاتي',()=>vids.some(v=>v.s==='ser'||v.s==='ram')?serMenu():none('ما فيه مسلسلات لسه. الأهل يضيفونها من الإعدادات.')),Z('📱','تيك توك'+(cn?' · '+AR(cn)+' جديد':''),()=>clips.length?clipOpen():none('ما فيه مقاطع لسه. أي أحد مضاف يرسل الرابط للبوت، ويطلع هنا.')),bk(()=>go('main'))];go('mine')}
+function watchMenu(){const none=t=>{watchMenu();$('msg').textContent=t};mineNow=[Z('📺','مسلسلاتي',()=>vids.some(v=>v.s==='ser'||v.s==='ram')?serMenu():none('ما فيه مسلسلات لسه. الأهل يضيفونها من الإعدادات.')),Z('🎞️','مقاطع'+(clipNew().length?' · '+AR(clipNew().length)+' جديد':''),shoMenu),bk(()=>go('main'))];go('mine')}
 function serMenu(){const r=vidsOf('ram'),L=vidsOf('ser');if(!L.length)return vidMenu('ram');mineNow=L.map(v=>({icon:'📺',label:v.n,f:()=>vidOpen(v)}));if(r.length)mineNow.push({icon:'🌙',label:'رمضان',f:()=>vidMenu('ram')});mineNow.push(bk(watchMenu));go('mine')}
 var yt=null,vNow=null,vErr=0,vTick,vWait;
 const ytApi=()=>window.YT&&YT.Player?Promise.resolve():new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();no()};document.head.append(s);setTimeout(no,12000)});
 function vidMsg(t){$('vm').textContent=t;$('vm').hidden=!t}
-let vLoud=false,vBlk=false,vTry;const MUTED='🔇 بدون صوت. للي جنبه: لمسة وحدة على الفيديو تفتح الصوت، وتكفي لين تقفلون رمشة.';
+let vLoud=false,vBlk=false,vRe=0,vTry;const MUTED='🔇 بدون صوت. للي جنبه: لمسة وحدة على الفيديو تفتح الصوت، وتكفي لين تقفلون رمشة.';
 /* نجهز مشغّل المسلسلات قبل «ابدأ»، عشان نفس اللمسة تفتح صوته */
 function ytBless(){try{if(yt&&yt.playVideo&&!vNow){yt.unMute();yt.playVideo();setTimeout(()=>{try{if(!vNow)yt.pauseVideo()}catch(e){}},1500)}}catch(e){}}
-async function ytPre(){const v=vids.find(x=>x.s==='ser'||x.s==='ram');if(!v||yt||vNow)return;try{await ytApi()}catch(e){return}if(!yt&&!vNow)ytMake(v,0,0,0)}
+async function ytPre(){const v=vids.find(x=>x.s==='ser'||x.s==='ram')||SHO[0];if(yt||vNow)return;try{await ytApi()}catch(e){return}if(!yt&&!vNow)ytMake(v,0,0,0)}
 setTimeout(()=>ytPre().catch(()=>{}),1500);
-async function vidOpen(v){vNow=v;vErr=0;zoneOpen('vid');vidMsg('لحظة، نفتح '+v.n+'...');
- const at=vPos[vkey(v)]||{i:0,t:0},st=Math.max(0,Math.floor(at.t||0)-3);clearInterval(vTick);vTick=setInterval(vidSave,5000);
+async function vidOpen(v){if(v.s==='sho')v={...v,sh:0};zL=0;vNow=v;vErr=0;vBlk=false;vRe=0;zoneOpen('vid');vidMsg('لحظة، نفتح '+v.n+'...');
+ const at=v.s==='sho'?{i:v.rnd?Math.floor(Math.random()*v.rnd):0,t:0}:vPos[vkey(v)]||{i:0,t:0},st=Math.max(0,Math.floor(at.t||0)-3);clearInterval(vTick);vTick=setInterval(vidSave,5000);
  vidWatch(v);
- if(yt&&yt.loadVideoById){try{v.list?yt.loadPlaylist({listType:'playlist',list:v.list,index:at.i||0,startSeconds:st}):yt.loadVideoById({videoId:v.vid,startSeconds:st});return}catch(e){}}
+ if(yt&&yt.loadVideoById){try{v.ids?yt.loadPlaylist(v.ids,0,0):v.list?yt.loadPlaylist({listType:'playlist',list:v.list,index:at.i||0,startSeconds:st}):yt.loadVideoById({videoId:v.vid,startSeconds:st});return}catch(e){}}
  try{await ytApi()}catch(e){if(vNow===v)vidMsg('ما قدرت أوصل ليوتيوب. تأكدوا من النت. للخروج: غمضتين طويلتين.');return}
  if(vNow!==v||zone!=='vid')return;
  if(yt&&yt.loadVideoById)return vidOpen(v);ytMake(v,at.i||0,st,1)}
 function ytMake(v,ix,st,auto){
  const f=document.createElement('iframe');f.id='ytf';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.title='يوتيوب';
- f.src='https://www.youtube.com/embed'+(v.list?'?listType=playlist&list='+v.list+'&index='+ix+'&':'/'+v.vid+'?')+'enablejsapi=1&playsinline=1&autoplay='+auto+'&mute='+auto+'&rel=0&iv_load_policy=3&start='+st+'&origin='+encodeURIComponent(location.origin);
+ f.src='https://www.youtube.com/embed'+(v.list?'?listType=playlist&list='+v.list+'&index='+ix+'&':v.ids?'/'+v.ids[0]+'?playlist='+v.ids.slice(1).join(',')+'&':'/'+v.vid+'?')+'enablejsapi=1&playsinline=1&autoplay='+auto+'&mute='+auto+'&rel=0&iv_load_policy=3&start='+st+'&origin='+encodeURIComponent(location.origin);
  $('vfr').innerHTML='';$('vfr').append(f);
  yt=new YT.Player(f,{events:{onReady:()=>{if(!vNow)return;try{yt.playVideo()}catch(e){}},
-  onStateChange:e=>{if(!vNow){if(e.data===1)yt.pauseVideo();return}if(e.data===1){vErr=0;if(!yt.isMuted())vLoud=true;vidMsg(vBlk&&!vLoud?MUTED:'');if(menu==='zm'){yt.pauseVideo();return}if(!vBlk)vidLoud()}if(e.data===0&&!vNow.list){delete vPos[vkey(vNow)];zoneExit()}},
-  onError:()=>{if(!vNow)return;if(vNow.list&&++vErr<6){vidMsg('هذا المقطع ما يشتغل هنا، ننتقل للي بعده...');setTimeout(()=>{try{yt.nextVideo()}catch(e){}},900)}else vidMsg('صاحب هذا المقطع ما يسمح بتشغيله داخل رمشة. للخروج: غمضتين طويلتين.')}}})}
+  onStateChange:e=>{if(!vNow){if(e.data===1)yt.pauseVideo();return}if(e.data===1){vErr=0;if(vNow.s==='sho'&&!vNow.sh&&!vNow.vid){vNow.sh=1;try{yt.setLoop(true);if(vNow.list)yt.setShuffle(true)}catch(x){}}if(!yt.isMuted())vLoud=true;vidMsg(vBlk&&!vLoud?MUTED:'');if(menu==='zm'){yt.pauseVideo();return}if(!vBlk||vRe++<1)vidLoud()}if(e.data===0&&!vNow.list&&!vNow.ids){delete vPos[vkey(vNow)];zoneExit()}},
+  onError:()=>{if(!vNow)return;if(vNow.s==='sho'&&(vNow.vid||vErr>=5||vNow.list&&!vNow.sh))return shoFail();if((vNow.list||vNow.ids)&&++vErr<6){vidMsg('هذا المقطع ما يشتغل هنا، ننتقل للي بعده...');setTimeout(()=>{try{yt.nextVideo()}catch(e){}},900)}else vidMsg('صاحب هذا المقطع ما يسمح بتشغيله داخل رمشة. للخروج: غمضتين طويلتين.')}}})}
 /* الآيباد ما يسمح بصوت الفيديو بدون لمسة: نبدأ صامت، ونحاول نفتح الصوت، ولو وقف نرجعه صامت بدل ما يعلّق */
 function vidLoud(){clearTimeout(vTry);if(vLoud&&!yt.isMuted())return;vTry=setTimeout(()=>{if(!vNow||menu==='zm')return;if(!yt.isMuted()){vLoud=true;return}
- yt.unMute();vTry=setTimeout(()=>{if(!vNow||menu==='zm')return;if(yt.getPlayerState()===1&&!yt.isMuted()){vLoud=true;vidMsg('');return}vBlk=true;yt.mute();yt.playVideo();vidMsg(MUTED)},1200)},1200)}
-function vidWatch(v){clearTimeout(vWait);vWait=setTimeout(()=>{if(vNow!==v||zone!=='vid'||menu==='zm')return;let st=-1;try{st=yt.getPlayerState()}catch(e){}if(![1,2,3].includes(st))vidMsg('الفيديو ما بدأ. تأكدوا من النت. للخروج: غمضتين طويلتين.')},9000);
+ yt.unMute();vTry=setTimeout(()=>{if(!vNow||menu==='zm')return;if(yt.getPlayerState()===1&&!yt.isMuted()){vLoud=true;vBlk=false;vidMsg('');return}vBlk=true;yt.mute();yt.playVideo();vidMsg(MUTED)},1200)},1200)}
+function vidWatch(v){clearTimeout(vWait);vWait=setTimeout(()=>{if(vNow!==v||zone!=='vid'||menu==='zm')return;let st=-1;try{st=yt.getPlayerState()}catch(e){}if(![1,2,3].includes(st)&&v.s==='sho')return shoFail();if(![1,2,3].includes(st))vidMsg('الفيديو ما بدأ. تأكدوا من النت. للخروج: غمضتين طويلتين.')},9000);
  setTimeout(()=>{try{if(vNow===v&&zone==='vid'&&menu==='zone'&&!vBlk&&yt&&[-1,2,5].includes(yt.getPlayerState())){vBlk=true;vLoud=false;yt.mute();yt.playVideo()}}catch(e){}},3500)}
-function vidSave(){try{if(vNow&&!vLoud&&vBlk&&!yt.isMuted()){vLoud=true;vidMsg('')}}catch(e){}try{if(!vNow||![1,2,3].includes(yt.getPlayerState()))return;const i=vNow.list?Math.max(0,yt.getPlaylistIndex()):0;vPos[vkey(vNow)]={i,t:Math.floor(yt.getCurrentTime())};localStorage.eyesVpos=JSON.stringify(vPos)}catch(e){}}
+function vidSave(){try{if(vNow&&!vLoud&&vBlk&&!yt.isMuted()){vLoud=true;vidMsg('')}}catch(e){}try{if(!vNow||vNow.s==='sho'||![1,2,3].includes(yt.getPlayerState()))return;const i=vNow.list?Math.max(0,yt.getPlaylistIndex()):0;vPos[vkey(vNow)]={i,t:Math.floor(yt.getCurrentTime())};localStorage.eyesVpos=JSON.stringify(vPos)}catch(e){}}
 function vidPlay(){try{yt.playVideo()}catch(e){}}
 function vidMove(d){zoneOpen('vid');try{d>0?yt.nextVideo():yt.previousVideo()}catch(e){}}
 function vidStop(){vidSave();clearInterval(vTick);clearTimeout(vWait);clearTimeout(vTry);vNow=null;try{yt.pauseVideo()}catch(e){}vidMsg('')}
@@ -3254,7 +3232,7 @@ let vSec='ser';
 function drawVids(){$('vs2').innerHTML='';for(const k in SEC){const b=document.createElement('button');b.textContent=SEC[k][0]+' '+SEC[k][1];b.classList.toggle('on',k===vSec);b.onclick=()=>{vSec=k;$('vmsg').textContent='';drawVids()};$('vs2').append(b)}
  $('vl').innerHTML='';const add=(v,own)=>{const d=document.createElement('div'),t=document.createElement('span'),h=document.createElement('b');d.className='ph';t.className='t';h.textContent=v.n;t.append(h);t.append(own?(v.list?'قائمة حلقات':'مقطع واحد'):'موجود جاهز');d.append(t);if(own){const x=document.createElement('button');x.className='x';x.textContent='حذف';x.setAttribute('aria-label','حذف '+v.n);x.onclick=()=>{vids=vids.filter(y=>y!==v);keepVids();$('vmsg').textContent='انحذف «'+v.n+'»';drawVids()};d.append(x)}$('vl').append(d)};
  vids.filter(v=>v.s===vSec).forEach(v=>add(v,true));BUILT.filter(v=>v.s===vSec).forEach(v=>add(v,false))}
-$('vadd').onclick=async()=>{const n=$('vname').value.trim(),uu=$('vurl').value.trim();if(/tiktok\.com|\/shorts\//i.test(uu)){$('vmsg').textContent='لحظة...';const o=await clipAdd(uu,n||'الأهل','',Date.now());$('vmsg').textContent=o?'انضاف ✓ يطلع في «ترفيهي»، ثم «تيك توك»':'ما قدرت أفتح الرابط. الصقوا الرابط الطويل اللي فيه كلمة video.';if(o)$('vname').value=$('vurl').value='';return}const l=vidLink(uu);if(!l){$('vmsg').textContent='هذا مو رابط يوتيوب صحيح. افتحوا المسلسل في يوتيوب، ثم مشاركة، ثم نسخ الرابط.';return}if(!n){$('vmsg').textContent='اكتبوا الاسم أول.';$('vname').focus();return}
+$('vadd').onclick=async()=>{const n=$('vname').value.trim(),uu=$('vurl').value.trim();if(isTT(uu)){$('vmsg').textContent='روابط تيك توك ما تشتغل. استخدموا يوتيوب.';return}if(/\/@/.test(uu)&&!vidLink(uu)){$('vmsg').textContent='هذا رابط القناة بالاسم. افتحوا القناة في متصفح، ثم «نبذة»، ثم «مشاركة القناة»، ثم «نسخ معرّف القناة»، والصقوه هنا.';return}const ch=uu.match(/(?:^|channel\/)UC([\w-]{22})/),l=ch?{list:(vSec==='sho'?'UUSH':'UU')+ch[1]}:vidLink(uu);if(!l){$('vmsg').textContent='هذا مو رابط يوتيوب صحيح. افتحوا المسلسل في يوتيوب، ثم مشاركة، ثم نسخ الرابط.';return}if(!n){$('vmsg').textContent='اكتبوا الاسم أول.';$('vname').focus();return}
  if(vids.some(v=>v.s===vSec&&vkey(v)===(l.list||l.vid))){$('vmsg').textContent='هذا مضاف من قبل.';return}
  vids.push({s:vSec,n,...l});const ok=keepVids();$('vname').value=$('vurl').value='';$('vmsg').textContent=!ok?'ما قدرت أحفظ في هذا الجهاز.':l.list?'انضاف ✓ قائمة حلقات':'انضاف ✓ مقطع واحد بس. لو تبون كل الحلقات، انسخوا رابط قائمة التشغيل.';drawVids()};
 drawVids();
