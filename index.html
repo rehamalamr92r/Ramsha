@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-10"><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-11"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رمشة | Ramsha</title>
 <meta name="description" content="تطبيق يساعد من لا يقدر يتكلم أو يتحرك على الكلام بغمضة عينه">
@@ -63,7 +63,7 @@ details{background:#edf3f1;border-radius:14px;padding:12px 16px;font-size:16.5px
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row b{flex:1}.f{display:grid;gap:8px}.f input,.f select{font:inherit;font-size:16px;padding:11px;border:1px solid #9db3ad;border-radius:10px;width:100%;background:#fff;color:#14201e}
 #stage{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(34px,8vw,72px);font-weight:700;line-height:1.5;color:#0b6e5f;padding:16px}
 #set{background:#edf3f1;border-radius:14px;padding:14px;display:grid;gap:10px;font-size:16px}#set input{width:100%}
-</style></head><body>
+#dm{font-family:AQ,serif;line-height:2}#dm small{display:block;font:500 .5em system-ui;opacity:.75;margin-top:.3em}</style></head><body>
 <script>/* جوال الأهل: نفس الملف، يفتح شاشة الأهل إذا جاء من الباركود */
 if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>رمشة: جوال الأهل<\/title>\n<style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}\nbody{font:18px/1.6 system-ui,Tahoma,sans-serif;background:#0b6e5f;color:#fff;min-height:100dvh;padding:24px;display:flex;flex-direction:column;gap:18px}\nbody.new{background:#e8502f}h1{font-size:30px}\n#big{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(32px,9vw,60px);font-weight:700;line-height:1.45}\nbutton{font:700 20px system-ui,sans-serif;border:0;border-radius:14px;padding:16px;background:#fff;color:#0b6e5f}\n#stop{background:#fff;color:#b3261e;font-size:30px;padding:30px 16px}body.sos{animation:s 1s infinite}@keyframes s{0%,100%{background:#b3261e}50%{background:#5c0f0b}}\nul{list-style:none;padding:0;font-size:16.5px}li{padding:7px 0;border-top:1px solid #ffffff55}<\/style><\/head><body>\n<h1>رمشة: جوال الأهل<\/h1><p id=\"st\">اضغطي الزر عشان توصلك التنبيهات بصوت.<\/p>\n<button id=\"b\">فعّل التنبيهات<\/button><div id=\"big\"><\/div><button id=\"stop\" hidden>أنا جاي · أوقف الصوت<\/button><ul id=\"log\"><\/ul>\n<script>\nconst topic=location.hash.slice(1),$=i=>document.getElementById(i);let ac,last=String(Math.floor(Date.now()/1000)-60),es;const got=new Set();\nconst ok=/^ramsha-[0-9a-f]{24}$/.test(topic);\nif(!ok){$('b').hidden=true;$('st').textContent='امسحي الباركود من جوال المريض عشان يرتبط هذا الجوال.'}\nfunction beep(n){for(let k=0;k<n;k++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=k%2?660:990;g.gain.value=.3;o.connect(g).connect(ac.destination);o.start(ac.currentTime+k*.22);o.stop(ac.currentTime+k*.22+.16)}}\ntry{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}\n/* سارينة إسعاف ما توقف إلا بزر، أو إذا أحد ثاني من الأهل رد */\nlet sir=null;\nfunction siren(t){$('big').textContent=t;if(sir)return;document.body.classList.add('sos');$('stop').hidden=false;\n const tick=()=>{if(ac.state!=='running')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='square';o.frequency.setValueAtTime(960,n);o.frequency.setValueAtTime(720,n+.65);g.gain.value=.35;o.connect(g).connect(ac.destination);o.start(n);o.stop(n+1.3);navigator.vibrate?.([500,150,500])};tick();sir=setInterval(tick,1300)}\nfunction hush(t){if(sir){clearInterval(sir);sir=null}navigator.vibrate?.(0);document.body.classList.remove('sos');$('stop').hidden=true;if(t)$('big').textContent=t}\n$('stop').onclick=()=>{hush('نبلّغها إنك جاي...');fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:topic+'-ok',message:'ok'})}).then(r=>{if(!r.ok)throw 0;$('big').textContent='وصلها إنك جاي ✓'}).catch(()=>$('big').textContent='وقف الصوت هنا بس. روح لها الحين، ما وصلها ردك.')};\nfunction show(t,urgent){$('big').textContent=t;const n=urgent?8:3;beep(n);navigator.vibrate?.(urgent?[400,150,400,150,400]:[250,100,250]);\n if(window.speechSynthesis)setTimeout(()=>{const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));u.lang='ar-SA';if(v)u.voice=v;window.keepU=u;speechSynthesis.speak(u)},n*220+200);\n const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})+'  '+t;$('log').prepend(li);while($('log').children.length>4)$('log').lastChild.remove();\n document.body.classList.add('new');clearTimeout(show.t);show.t=setTimeout(()=>document.body.classList.remove('new'),7000)}\nfunction listen(){\n es=new EventSource('https://ntfy.sh/'+topic+','+topic+'-ok/sse'+(last?'?since='+last:''));\n es.onopen=()=>$('st').textContent='متصل، ننتظر رسالة. خلي الصفحة مفتوحة قدامك، لأنها ما ترن وإنتِ في تطبيق ثاني. عشان ترن دايماً، ثبتي تطبيق ntfy مثل ما هو مكتوب في رمشة.';\n es.onmessage=e=>{const m=JSON.parse(e.data);if(m.event!=='message'||got.has(m.id))return;got.add(m.id);last=m.time||last;if(m.topic===topic+'-ok'){if(sir)hush('فيه أحد من الأهل رد وقال: أنا جاي');return}const x=m.message||'';if(x.startsWith('🚨'))siren(x);else if(!sir)show(x,m.priority===5)};\n es.onerror=()=>{es.close();$('st').textContent='انقطع الاتصال، نحاول مرة ثانية...';clearTimeout(listen.t);listen.t=setTimeout(listen,2500)};\n}\n$('b').onclick=async()=>{ac=new(window.AudioContext||webkitAudioContext)();ac.resume();if(window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(' '));$('b').hidden=true;try{await navigator.wakeLock?.request('screen')}catch(e){}listen()};\ndocument.addEventListener('visibilitychange',()=>{if(document.hidden||!ac)return;ac.resume();navigator.wakeLock?.request('screen').catch(()=>{});es&&es.close();listen()});\n<\/script><\/body><\/html>\n";document.querySelectorAll('head style').forEach(x=>x.remove());document.write(F+'<plaintext hidden style="display:none!important">')}</script>
 <main id="home">
@@ -141,7 +141,7 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
   <label>سرعة التنقل: <b id="sv"></b> ثانية<input type="range" id="speed" min="1" max="5" step="0.25"></label>
   <label>مدة الغمضة: <b id="bv"></b> ثانية<input type="range" id="blink" min="0.4" max="2" step="0.1"></label>
   <label>يرجع لوضع الراحة بعد: <b id="iv"></b> ثانية<input type="range" id="idle" min="30" max="300" step="15"></label>
-  <label>رسالة لطيفة على شاشة الراحة: <select id="dms"><option value="1">نعم</option><option value="0">لا</option></select></label>
+  <label>آية على شاشة الراحة: <select id="dms"><option value="1">نعم</option><option value="0">لا</option></select></label>
   <label>إذا نامت وهي تسمع قرآن أو قصة: <select id="slp"><option value="0">يفضل شغال</option><option value="30">يوقف بعد نص ساعة</option><option value="60">يوقف بعد ساعة</option><option value="120">يوقف بعد ساعتين</option></select></label>
   <label>🕌 تنبيه الصلاة: <select id="pcs"><option value="">بدون</option></select></label>
   <label>مدة الأذان: <select id="pas"><option value="tak">تكبيرة (8 ثواني)</option><option value="30">نص دقيقة</option><option value="60">دقيقة</option><option value="full">أذان كامل (3 دقايق)</option></select></label>
@@ -153,7 +153,7 @@ if(/^#ramsha-[0-9a-f]{24}$/.test(location.hash)){const F="<!DOCTYPE html>\n<html
   <label>حساسية العين: <b id="tv"></b><input type="range" id="thr" min="0.25" max="0.75" step="0.05"></label>
  </div>
  <div id="typed" hidden></div>
- <div id="rest" hidden><div id="clock"></div><p id="dm"></p><p class="rh">للتشغيل: غمضتين طويلتين ورا بعض</p><div id="dots"></div></div>
+ <div id="rest" hidden><div id="clock"></div><p id="dm" lang="ar"></p><p class="rh">للتشغيل: غمضتين طويلتين ورا بعض</p><div id="dots"></div></div>
  <div id="alarm" hidden><div id="am"></div><button id="aok">إلغاء</button></div>
  <div id="inb" role="status" hidden><b id="inn"></b><p id="intx"></p><div id="ins"></div></div>
  <div id="nb" hidden></div>
@@ -2649,14 +2649,26 @@ const SHG=[['😂','كوميديا',[['شباب البومب','9gXVK0mYJXC6JtYBz
 ].map(g=>({ic:g[0],n:g[1],L:g[2].map(x=>({s:'sho',ic:g[0],n:x[0],list:'UUSH'+x[1],rnd:x[2]||15}))})),SHO=SHG.flatMap(g=>g.L),shRnd=v=>Math.floor(Math.random()*(v.rnd||1));
 /* منوّع: كل غمضة من قناة ثانية */
 const shMix=(n,L)=>{const c=L[Math.floor(Math.random()*L.length)];return{s:'sho',n,mix:L,cur:c,h:[],list:c.list,rnd:c.rnd}};
-function shoPlay(c,ix){const v=vNow;v.cur=c;v.list=c.list;v.ix=ix;try{yt.loadPlaylist({listType:'playlist',list:c.list,index:ix})}catch(e){}vidWatch(v)}
+function shoPlay(c,ix){const v=vNow;v.cur=c;v.list=c.list;v.ix=ix;try{yt.loadPlaylist({listType:'playlist',list:c.list,index:ix})}catch(e){}vidWatch(v);vidKick(v)}
 const shoId=()=>{try{return yt.getVideoData().video_id||''}catch(e){return''}};
-function shoGo(d){const v=vNow;if(!v||!yt)return;vidMsg(d>0?'⏭️ اللي بعده...':'⏮️ اللي قبله...');
+const vidGo=d=>shoGo(d);
+function shoGo(d){const v=vNow;if(!v||!yt)return;vidMsg(v.s==='sho'?(d>0?'⏭️ اللي بعده...':'⏮️ اللي قبله...'):d>0?'⏭️ الحلقة الجاية...':'⏮️ الحلقة اللي قبل...');
  if(v.mix){if(d<0){const o=v.h.pop();if(o)shoPlay(o[0],o[1]);else vidMsg('هذا أول مقطع.');if(!o)setTimeout(()=>{vidPlay();vidMsg('')},1200);return}
   v.h.push([v.cur,v.ix||0]);v.h=v.h.slice(-30);let c=v.cur;for(let k=0;k<9&&c===v.cur;k++)c=v.mix[Math.floor(Math.random()*v.mix.length)];shoPlay(c,c===v.cur?(v.ix||0)+1:shRnd(c));return}
- const id=shoId();try{d>0?yt.nextVideo():yt.previousVideo()}catch(e){}
- /* لو يوتيوب ما غيّر المقطع، نغيّره إحنا */
- if(id)setTimeout(()=>{if(vNow!==v||zone!=='vid'||menu!=='zone'||shoId()!==id)return;try{const n=(yt.getPlaylist()||[]).length,k=yt.getPlaylistIndex();if(n>1)yt.playVideoAt((k+d+n)%n);else if(v.list)yt.loadPlaylist({listType:'playlist',list:v.list,index:shRnd({rnd:15})});else{yt.seekTo(0,true);yt.playVideo()}}catch(e){}},2200)}
+ /* نمسك القائمة عندنا: ننقل بالرقم، ونتأكد إنه تغيّر واشتغل */
+ let q=[],k=0,t=0;try{q=yt.getPlaylist()||[];k=Math.max(0,yt.getPlaylistIndex());t=Math.floor(yt.getCurrentTime()||0)}catch(e){}
+ const n=q.length,old=shoId(),ser=v.s!=='sho',say=x=>{vidMsg(x);setTimeout(()=>{if(vNow===v&&menu==='zone'){vidPlay();vidMsg('')}},1800)};
+ if(!v.list&&!v.ids)return say('ما فيه غيره في هذي الخانة.');
+ let to=k+d,at=0;if(n){if(ser&&(to<0||to>=n))return say(d>0?'هذي آخر حلقة.':'هذي أول حلقة.');to=(to+n)%n}
+ if(ser){if(d>0)v.back={i:k,t};else if(v.back&&v.back.i===to){at=v.back.t;v.back=null}}
+ try{n?yt.playVideoAt(to):d>0?yt.nextVideo():yt.previousVideo()}catch(e){}
+ const ok=()=>vNow===v&&zone==='vid'&&menu==='zone';
+ if(at>3)setTimeout(()=>{if(ok())try{yt.seekTo(at-3,true)}catch(e){}},900);
+ setTimeout(()=>{if(!ok())return;const i=shoId();let same=false;try{same=i&&old?i===old&&n!==1:n>1&&yt.getPlaylistIndex()===k}catch(e){}
+  if(same)try{n?yt.loadPlaylist(q,to,at):yt.loadPlaylist({listType:'playlist',list:v.list,index:v.s==='sho'?shRnd({rnd:15}):Math.max(0,to)})}catch(e){}},2000);
+ vidKick(v)}
+/* لو المقطع الجديد ما اشتغل لحاله: نشغّله، ولو الآيباد رفض نشغّله صامت ونرجّع الصوت بعدها */
+function vidKick(v){[3200,5200].forEach((ms,j)=>setTimeout(()=>{try{if(vNow!==v||zone!=='vid'||menu!=='zone')return;const x=yt.getPlayerState();if(x===1){vidMsg(vBlk&&!vLoud?MUTED:'');return}if(x===3)return;if(j){vBlk=true;vLoud=false;vRe=0;yt.mute()}yt.playVideo()}catch(e){}},ms))}
 const isSho=()=>zone==='vid'&&!!vNow&&vNow.s==='sho',isClip=u=>!!vidLink(u)&&!!vidLink(u).vid,isTT=u=>/^https?:\/\/([\w-]+\.)*tiktok\.com\//i.test(u);
 {const f=clips.filter(x=>x.f);for(const x of f)if(!pics.some(y=>y.u===x.u||y.f===x.f))pics.push({f:x.f,u:x.u||x.f,k:'v',n:x.n,id:x.id,d:x.d,c:''});const n=clips.length;clips=clips.filter(x=>x.y);if(f.length)picKeep();if(n!==clips.length)clipKeep()}
 function clipAdd(u,n,id,d){const l=vidLink(u);if(!l||!l.vid)return null;const o=clips.find(x=>x.y===l.vid);if(o)return o;const x={y:l.vid,n,id,d};clips.push(x);clipKeep();return x}
@@ -3054,11 +3066,12 @@ $('aok').onclick=alarmStop;
 /* وضع الراحة: غمضتين طويلتين (كل وحدة أقل من 3 ثواني ونص) خلال 7 ثواني. النوم غمضة وحدة طويلة فما يشغله */
 let resting=false,active=0,wakes=[];
 function rest(){inHide();if(noteOn){noteDrSet();noteOn=null}replyTo=null;pinOk=false;inWait=0;if(zone)zoneClose();resting=true;restBg();wakes=[];$('dots').textContent='';text='';$('set').hidden=true;$('rest').hidden=false;clock()}
-/* رسالة لطيفة على شاشة الراحة، تتغير كل 3 ساعات بترتيب مخلوط، وما تتكرر لين تخلص كلها */
-const DM=["لا {تنسين|تنسى} ذكر الله", "سبحان الله وبحمده، سبحان الله العظيم", "الحمد لله على كل حال", "أستغفر الله وأتوب إليه", "لا حول ولا قوة إلا بالله", "اللهم صلِّ وسلم على نبينا محمد", "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر", "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً", "يا حي يا قيوم، برحمتك أستغيث", "سبحان الله وبحمده، عدد خلقه", "لا إله إلا الله وحده لا شريك له", "الله أكبر من كل هم", "{سبّحي|سبّح} عشر مرات بقلبك", "{صلّي|صلِّ} على النبي ﷺ", "{استغفري|استغفر}، يرتاح قلبك", "آية الكرسي قبل النوم تطمّن", "{اقرئي|اقرأ} المعوذات بقلبك", "﴿ألا بذكر الله تطمئن القلوب﴾", "﴿إن مع العسر يسراً﴾", "﴿سيجعل الله بعد عسر يسراً﴾", "﴿ادعوني أستجب لكم﴾", "﴿ورحمتي وسعت كل شيء﴾", "﴿إن الله مع الصابرين﴾", "﴿وبشر الصابرين﴾", "﴿ولسوف يعطيك ربك فترضى﴾", "﴿لا تحزن إن الله معنا﴾", "﴿وهو معكم أين ما كنتم﴾", "﴿فاذكروني أذكركم﴾", "﴿لئن شكرتم لأزيدنكم﴾", "﴿واصبر لحكم ربك فإنك بأعيننا﴾", "﴿فإني قريب أجيب دعوة الداع إذا دعان﴾", "اللهم إنا نسألك العافية", "رب اشرح لي صدري ويسر لي أمري", "يا رب اشرح صدورنا", "يا رب اجعل يومنا خير", "يا رب ارزقنا راحة البال", "يا رب لك الحمد", "يا رب ارحمنا واعفُ عنا", "يا رب بارك في يومنا", "الله يحفظك ويرعاك", "الله ينوّر دربك", "الله يكتب لك الخير", "الله يشرح صدرك", "الله يريّح قلبك", "في أمان الله وحفظه", "الله يجعل أيامك كلها خير", "الله قريب منك، ويسمع دعاءك", "{ادعي|ادعُ} بقلبك، الله يسمعه", "كل تسبيحة لك فيها أجر", "صبرك عند الله ما يضيع", "الله كريم، {توكلي|توكل} عليه", "رحمة الله أوسع من كل شي", "{استودعي|استودع} يومك عند الله", "الله لطيف بعباده", "{اطمئني|اطمئن}، الله معك", "اللي مع الله ما يضيع", "الدعاء يغيّر أشياء كثيرة", "كل شي عند الله بمقدار", "لحظة هدوء مع الله تكفي", "وراء كل صبر فرج", "{إنتِ قوية|إنت قوي}", "{إنتِ|إنت} قدها", "{إنتِ غالية|إنت غالي}", "وجودك له قيمة كبيرة", "{إنتِ|إنت} في بالنا بكل خير", "رأيك يهمنا", "ما شاء الله على صبرك", "تعلمنا منك الصبر", "{خذي|خذ} راحتك", "بكرة أحلى إن شاء الله", "الجاي أجمل بإذن الله", "بعد الليل يجي الصبح", "{تفاءلي|تفاءل} بالخير، {تلقينه|تلقاه}", "الأمل ما يخلص", "كل يوم معاه رزقه", "يوم جديد وفرصة جديدة", "{هوّنيها|هوّنها} وتهون", "{خلي|خلّ} قلبك هادي", "سورة البقرة بركة، {خلي|خلّ} لك منها نصيب اليوم", "آخر آيتين من سورة البقرة قبل النوم", "{اسمعي|اسمع} شوي من سورة البقرة، {وادعي|وادعُ} الله بعدها", "{ادعي|ادعُ} الله، والفرج قريب", "يا رب فرّج همّ كل مهموم", "اللهم اجعل لنا من كل ضيق مخرج", "لا إله إلا أنت سبحانك، إني كنت من الظالمين", "حسبنا الله ونعم الوكيل", "{أكثري|أكثر} من الاستغفار، يفتح الله لك أبواب الخير", "{ادعي|ادعُ} الله باللي في قلبك", "{ادعي|ادعُ} لأهلك اليوم", "بين الأذان والإقامة وقت دعاء"],DMF=["{أكثري|أكثر} من الصلاة على النبي ﷺ يوم الجمعة", "سورة الكهف نور يوم الجمعة"];
-const dmText=(t=Date.now())=>{const k=Math.floor((t-new Date(t).getTimezoneOffset()*60000)/108e5),n=DM.length;const m0=new Date(t).getDay()===5&&k%2?DMF[(k>>1)%2]:DM[(k*61+17)%n],me=cfg.name&&!/^(﴿|يا |رب |الله[ م]|سبحان|لا إله|رضيت|حسب|اللهم)/.test(m0)&&(m0.includes('{')||/ك(?=[\s،.؟]|$)/.test(m0))||/^الله ي/.test(m0)&&cfg.name;return(me?'يا '+cfg.name+'، ':'')+m0.replace(/\{([^|]*)\|([^}]*)\}/g,(_,f,m)=>cfg.sex==='m'?m:f)};
+/* آية على شاشة الراحة، تتغير كل 3 ساعات بترتيب مخلوط، وما تتكرر لين تخلص كلها */
+const DM=[[13,28,7,12],[94,6,0,4],[65,7,23,28],[40,60,2,5],[7,156,20,24],[2,153,3,11],[2,155,11,13],[93,3,0,5],[93,5,0,4],[57,4,29,34],[2,152,0,2],[14,7,3,6],[52,48,0,5],[2,186,4,12],[9,40,18,23],[39,53,7,12],[65,3,6,12],[65,2,26,32],[26,80,0,4],[21,83,5,11],[21,87,14,23],[12,87,6,11],[12,64,12,19],[39,10,18,24],[2,286,0,6],[3,173,13,17],[9,51,0,10],[20,25,1,5],[20,46,1,8],[50,16,9,15],[42,19,0,3],[3,139,0,4],[28,24,7,15],[18,10,6,16],[25,58,0,6],[12,90,20,26],[48,4,0,7],[17,82,0,8],[27,62,0,7],[33,3,0,7],[40,44,5,9],[2,201,3,14]];
+/* [السورة، الآية، من كلمة، إلى كلمة] من نص المصحف نفسه */
+const dmText=(t=Date.now())=>{qLoad();const k=Math.floor((t-new Date(t).getTimezoneOffset()*60000)/108e5),[u,y,a,b]=DM[(k*61+17)%DM.length];return[QA[qStart[u-1]+y-1].split(' ').slice(a,b).join(' '),QS[u-1][0]+' · '+AR(y)]};
 const hello=()=>{const d=new Date(),k=d.toDateString(),h=d.getHours();let o='';try{o=localStorage.eyesHello}catch(e){}if(h<4||h>11||o===k)return'أهلاً'+(cfg.name?' يا '+cfg.name:'');try{localStorage.eyesHello=k}catch(e){}return'صباح الخير'+(cfg.name?' يا '+cfg.name:'')+' 🌷'};
-function clock(){$('dm').textContent=+cfg.dm?dmText():'';$('clock').textContent=new Date().toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}setInterval(clock,10000);
+function clock(){{const d=+cfg.dm?dmText():['',''];if($('dm').dataset.t!==d[1]){$('dm').dataset.t=d[1];$('dm').textContent=d[0];const e=document.createElement('small');e.textContent=d[1];if(d[1])$('dm').append(e)}}$('clock').textContent=new Date().toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}setInterval(clock,10000);
 function wake(){resting=false;$('rest').hidden=true;active=performance.now();$('msg').textContent=hello();go('main');prNext=0;inWait=0;pauseTo=performance.now()+900;setTimeout(askRate,1100);beep(1046,.15);setTimeout(()=>beep(1318,.2),170)}
 $('rest').onclick=wake;
 
@@ -3067,7 +3080,8 @@ $('rest').onclick=wake;
 /* النوم: عيون مغمضة 10 ثواني في القوائم = راحة. الصوتيات: نص ساعة بدون ما تفتح عيونها، ويرجع للمكان اللي غمضت عنده */
 let openT=0,slpP=null,slept=null;
 function sleepNow(){const p=zone==='aud'&&slpP,k=aK;if(zone)zoneClose();if(p&&p.k===k){aPos[k]={i:p.i,t:p.t};try{localStorage.eyesApos=JSON.stringify(aPos)}catch(e){}}wakes=[];rest();shut=openAt=0;beeped=fired=false;bar(0)}
-let zL=0;const zMove=(d,q)=>{if(zone==='pic')return picMove(d,q);if(!q)shoGo(1)};
+let zL=0;const zMove=(d,q)=>picMove(d,q);/* ننتظر لحظة بعد الغمضة: لو جات الثانية نوقف نفس المقطع، ولو ما جات ننتقل */
+let vP=0;const vPend=t=>{clearTimeout(vP);vP=setTimeout(()=>{if(shut)return vPend(150);vP=0;if(zone==='vid'&&menu==='zone'&&!alarm)vidGo(1)},t)};
 let shut=0,openAt=0,beeped=false,fired=false,target=0,seen=0,lost=false,back1=0;
 const bar=p=>$('hold').firstChild.style.width=p*100+'%';
 function step(score,face,now){
@@ -3084,7 +3098,7 @@ function step(score,face,now){
   openAt=0;if(!shut){shut=now;beeped=fired=false;target=now-moved<250?prev:i}
   const held=now-shut,need=cfg.blink*1000;bar(Math.min(1,held/need));
   if(resting||alarm){if(held>=need&&!beeped){beeped=true;beep(700,.1);if(alarm==='count'){fired=true;useAdd('p');useAdd('b');alarmStop()}}return}
-  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic'||isSho())&&beeped&&!fired&&held>=need*2.25){fired=true;beep(440,.3);zoneMenu()}if(zone!=='aud'&&held>180000)sleepNow();return}
+  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic'||zone==='vid')&&beeped&&!fired&&held>=need*2.25){fired=true;beep(440,.3);zoneMenu()}if(zone!=='aud'&&held>180000)sleepNow();return}
   if(held>=10000&&mode!=='show'){sleepNow();return}
   if(held>=need&&!beeped){beeped=true;beep();const it=items()[target];if(mode==='show'){fired=true;next()}else if(!kb()&&it&&(RED.includes(it.say)||it.icon==='🚨')){fired=true;pick(target)}}
   if(beeped&&!fired&&held>=need*2.25){fired=true;if(kb()){beep(440,.3);del();pauseTo=now+450}else{beep(520,.12);setTimeout(()=>beep(330,.22),140);const L=items().length;i=prev=(target-1+L)%L;moved=now;stepB=1;useAdd('b');mark()}}
@@ -3094,14 +3108,14 @@ function step(score,face,now){
    if(resting){const long=openAt-shut;if(beeped&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);$('dots').textContent='●'.repeat(wakes.length)}else if(long>=3500){wakes=[];$('dots').textContent=''}
     shut=openAt=0;beeped=fired=false;bar(0);if(wakes.length>=2)wake();return}
    if(zone&&menu!=='zm'){const long=openAt-shut,b=beeped,f=fired;shut=openAt=0;beeped=fired=false;bar(0);if(b)active=now;
-    if(zone==='q'){if(b&&!f)qNext()}else if(zone==='pic'||isSho()){if(b&&!f&&long<3500){if(now-long-zL<1500){zL=0;zMove(-1,1);zoneMenu()}else{zL=now;zMove(1)}}}else if(b&&!f&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);if(wakes.length>=2){wakes=[];zoneMenu()}}else if(long>=3500)wakes=[];return}
+    if(zone==='q'){if(b&&!f)qNext()}else if(zone==='vid'){if(b&&!f&&long<3500){if(vP)zoneMenu();else{vidMsg('⏭️');vPend(1100)}}}else if(zone==='pic'){if(b&&!f&&long<3500){if(now-long-zL<1500){zL=0;zMove(-1,1);zoneMenu()}else{zL=now;zMove(1)}}}else if(b&&!f&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);if(wakes.length>=2){wakes=[];zoneMenu()}}else if(long>=3500)wakes=[];return}
    if(beeped)active=now;const choose=beeped&&!fired;if(stepB){stepB=0;moved=now+cfg.speed*500}shut=openAt=0;beeped=fired=false;bar(0);if(choose)pick(target)}
  }
  if(resting||alarm)return;
  if(zone&&menu!=='zm'){if((zone==='q'||zone==='pic')&&!shut&&now-active>12e5){zoneClose();rest()}return}
  if(mode==='menu'&&!zone&&!busy&&!shut&&now-active>cfg.idle*1000*patience){rest();return}
  if(mode==='menu'&&!shut&&!closed&&!busy&&now-moved>cfg.speed*1000){
-  prev=i;i=(i+1)%items().length;moved=now;if(!i&&(menu==='kbsub'||menu==='to'||menu==='level'||menu==='zm'||menu==='toilet')&&++loops>=2*patience){if(menu==='zm'){zoneBack();return}if(menu==='level'&&bodyT&&people.length){const t=bodyT;bodyT='';askTo(t);return}go(menu==='kbsub'?'kb':'main');return}mark()}
+  prev=i;i=(i+1)%items().length;moved=now;if(!i&&(menu==='kbsub'||menu==='to'||menu==='level'||menu==='zm'||menu==='toilet')&&++loops>=2*patience){if(menu==='zm'){if(zone==='vid'){loops=0;return}zoneBack();return}if(menu==='level'&&bodyT&&people.length){const t=bodyT;bodyT='';askTo(t);return}go(menu==='kbsub'?'kb':'main');return}mark()}
 }
 
 /* نص المصحف العثماني: مكتبة QUL (Tarteel)، منقول كما هو بدون أي تعديل، وطابقنا حروفه آية آية مع نسختين من نص مجمع الملك فهد */
@@ -3113,18 +3127,18 @@ const QS=[["الفاتحة",7],["البقرة",286],["آل عمران",200],["ا
 let zone='',zmNow=[],zRest=0;
 const Z=(icon,label,f)=>({icon,label,f});
 const ZS=['q','vid','tas','aud','pic'];
-function zoneOpen(z){inHide();zone=z;menu='zone';wakes=[];$('grid').hidden=true;for(const k of ZS)$('z'+k).hidden=k!==z;$('zh').hidden=false;$('zh').onclick=()=>{if(isSho()&&menu==='zone')shoGo(1)};$('zh').textContent=z==='q'?'غمضة طويلة: الصفحة الجاية · أطول، لين الصفارة الثانية: القائمة':isSho()&&z==='vid'?'⏭️ غمضة وحدة طويلة لين الصفارة: اللي بعده · غمضتين ورا بعض: القائمة':z==='pic'?'غمضة طويلة: الجاي · غمضتين ورا بعض: القائمة':'للقائمة: غمضتين طويلتين ورا بعض';$('msg').textContent='';pauseTo=performance.now()+600;active=performance.now()}
+function zoneOpen(z){inHide();zone=z;menu='zone';wakes=[];$('grid').hidden=true;for(const k of ZS)$('z'+k).hidden=k!==z;$('zh').hidden=false;$('zh').onclick=()=>{if(zone==='vid'&&menu==='zone')vidGo(1)};$('zh').textContent=z==='q'?'غمضة طويلة: الصفحة الجاية · أطول، لين الصفارة الثانية: القائمة':z==='vid'?'⏭️ غمضة لين الصفارة: اللي بعده · ⏸️ غمضتين ورا بعض: يوقف':z==='pic'?'غمضة طويلة: الجاي · غمضتين ورا بعض: القائمة':'للقائمة: غمضتين طويلتين ورا بعض';$('msg').textContent='';pauseTo=performance.now()+600;active=performance.now()}
 function zoneHide(){for(const k of ZS)$('z'+k).hidden=true;$('zh').hidden=true;$('grid').hidden=false}
-function zoneClose(){if(menu==='zone')menu='main';if(zone==='vid')vidStop();if(zone==='aud')audStop();if(zone==='pic')picStop();clearInterval(tasT);zone='';zoneHide()}
+function zoneClose(){if(menu==='zone')menu='main';clearTimeout(vP);vP=0;if(zone==='vid')vidStop();if(zone==='aud')audStop();if(zone==='pic')picStop();clearInterval(tasT);zone='';zoneHide()}
 function zoneBack(){const z=zone;if(!z)return go('soul');zoneOpen(z);if(z==='vid')vidPlay();if(z==='pic')picShow(pI);if(z==='aud')audPlay();if(z==='tas')tasRun();if(z==='q')qRender()}
 const zoneExit=()=>{zoneClose();go('main')};
 const zSos=()=>Z('🚨','طوارئ',()=>{zoneClose();alarmCount('sos')});
 const zPause=()=>{if(zone==='vid'){vidSave();try{yt.pauseVideo()}catch(e){}}if(zone==='aud')audStop();if(zone==='pic')$('pvid').pause();};
-function zoneMenu(){zPause();clearInterval(tasT);
+function zoneMenu(){clearTimeout(vP);vP=0;zPause();clearInterval(tasT);
  if(zone==='pic')return picMenu();if(isSho())return zm([Z('▶️','كمّل',zoneBack),Z('⏭️','اللي بعده',()=>vidMove(1)),zSos(),Z('⏮️','اللي قبله',()=>vidMove(-1)),Z('🎞️','نوع ثاني',()=>{zoneClose();shoMenu()}),Z('🚪','خروج',zoneExit)]);
  zm(zone==='q'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⬅️','الصفحة السابقة',()=>{qPrev();zoneOpen('q')}),Z('📑','السور',qSuras),Z('🔎','كبّر الخط',()=>qSize(1.15)),Z('🔍','صغّر الخط',()=>qSize(1/1.15)),Z('🚪','خروج',zoneExit)]
  :zone==='aud'?[Z('▶️','كمّل',zoneBack),zSos(),...(slept&&slept.k===aK?[Z('🌙','من وين نمت',()=>{const q=slept;slept=null;audOpen(q.k,q.i,q.t)})]:[]),Z('⏭️','الجاي',()=>audMove(1)),Z('⏮️','السابق',()=>audMove(-1)),Z('📑',aK==='story'?'اختار قصة':'اختار سورة',()=>audPick(aK)),Z('🔁','من البداية',()=>{try{sA.currentTime=aX().s||0}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
- :zone==='vid'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⏭️','الجاي',()=>vidMove(1)),Z('⏮️','السابق',()=>vidMove(-1)),Z('🔁','من البداية',()=>{try{yt.seekTo(0,true)}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
+ :zone==='vid'?[Z('▶️','كمّل',zoneBack),zSos(),Z('⏭️','الحلقة الجاية',()=>vidMove(1)),Z('⏮️','الحلقة اللي قبل',()=>vidMove(-1)),Z('🔁','من البداية',()=>{try{yt.seekTo(0,true)}catch(e){}zoneBack()}),Z('🚪','خروج',zoneExit)]
  :[Z('▶️','كمّل',zoneBack),zSos(),Z('📿','ذكر ثاني',tasPick),Z('🐢','أبطأ',()=>tasPace(1)),Z('🐇','أسرع',()=>tasPace(-1)),Z('🚪','خروج',zoneExit)])}
 function zm(items){zoneHide();zmNow=items;go('zm');pauseTo=performance.now()+500}
 
@@ -3236,7 +3250,7 @@ function ytMake(v,ix,st,auto){
  f.src='https://www.youtube.com/embed'+(v.list?'?listType=playlist&list='+v.list+'&index='+ix+'&':v.ids?'/'+v.ids[0]+'?playlist='+v.ids.slice(1).join(',')+'&':'/'+v.vid+'?')+'enablejsapi=1&playsinline=1&autoplay='+auto+'&mute='+auto+'&rel=0&iv_load_policy=3&start='+st+'&origin='+encodeURIComponent(location.origin);
  $('vfr').innerHTML='';$('vfr').append(f);
  yt=new YT.Player(f,{events:{onReady:()=>{if(!vNow)return;try{yt.playVideo()}catch(e){}},
-  onStateChange:e=>{if(!vNow){if(e.data===1)yt.pauseVideo();return}if(e.data===0&&vNow.mix){shoGo(1);return}if(e.data===1){vErr=0;if(vNow.s==='sho'&&!vNow.sh&&!vNow.vid){vNow.sh=1;try{yt.setLoop(true);if(vNow.list&&!vNow.mix)yt.setShuffle(true)}catch(x){}}if(!yt.isMuted())vLoud=true;vidMsg(vBlk&&!vLoud?MUTED:'');if(menu==='zm'){yt.pauseVideo();return}if(!vBlk||vRe++<1)vidLoud()}if(e.data===0&&!vNow.list&&!vNow.ids){delete vPos[vkey(vNow)];zoneExit()}},
+  onStateChange:e=>{if(!vNow){if(e.data===1)yt.pauseVideo();return}if(e.data===0&&vNow.mix){shoGo(1);return}if(e.data===1){vErr=0;if(vNow.s==='sho'&&!vNow.sh&&!vNow.vid){vNow.sh=1;try{yt.setLoop(true);if(vNow.list&&!vNow.mix){yt.setShuffle(true)}}catch(x){}}if(!yt.isMuted())vLoud=true;vidMsg(vBlk&&!vLoud?MUTED:'');if(menu==='zm'){yt.pauseVideo();return}if(!vBlk||vRe++<1)vidLoud()}if(e.data===0&&!vNow.list&&!vNow.ids){delete vPos[vkey(vNow)];zoneExit()}},
   onError:()=>{if(!vNow)return;if(vNow.s==='sho'&&(vNow.mix||vNow.vid||vErr>=5||vNow.list&&!vNow.sh))return shoFail();if((vNow.list||vNow.ids)&&++vErr<6){vidMsg('هذا المقطع ما يشتغل هنا، ننتقل للي بعده...');setTimeout(()=>{try{yt.nextVideo()}catch(e){}},900)}else vidMsg('صاحب هذا المقطع ما يسمح بتشغيله داخل رمشة. للخروج: غمضتين طويلتين.')}}})}
 /* الآيباد ما يسمح بصوت الفيديو بدون لمسة: نبدأ صامت، ونحاول نفتح الصوت، ولو وقف نرجعه صامت بدل ما يعلّق */
 function vidLoud(){clearTimeout(vTry);if(vLoud&&!yt.isMuted())return;vTry=setTimeout(()=>{if(!vNow||menu==='zm')return;if(!yt.isMuted()){vLoud=true;return}
@@ -3245,7 +3259,7 @@ function vidWatch(v){clearTimeout(vWait);vWait=setTimeout(()=>{if(vNow!==v||zone
  setTimeout(()=>{try{if(vNow===v&&zone==='vid'&&menu==='zone'&&!vBlk&&yt&&[-1,2,5].includes(yt.getPlayerState())){vBlk=true;vLoud=false;yt.mute();yt.playVideo()}}catch(e){}},3500)}
 function vidSave(){try{if(vNow&&!vLoud&&vBlk&&!yt.isMuted()){vLoud=true;vidMsg('')}}catch(e){}try{if(!vNow||vNow.s==='sho'||![1,2,3].includes(yt.getPlayerState()))return;const i=vNow.list?Math.max(0,yt.getPlaylistIndex()):0;vPos[vkey(vNow)]={i,t:Math.floor(yt.getCurrentTime())};localStorage.eyesVpos=JSON.stringify(vPos)}catch(e){}}
 function vidPlay(){try{yt.playVideo()}catch(e){}}
-function vidMove(d){zoneOpen('vid');if(isSho())return shoGo(d);try{d>0?yt.nextVideo():yt.previousVideo()}catch(e){}}
+function vidMove(d){zoneOpen('vid');vidGo(d)}
 function vidStop(){vidSave();clearInterval(vTick);clearTimeout(vWait);clearTimeout(vTry);vNow=null;try{yt.pauseVideo()}catch(e){}vidMsg('')}
 
 /* واجهة الأهل: إضافة المسلسلات بالرابط */
