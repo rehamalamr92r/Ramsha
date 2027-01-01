@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta name="ramsha" content="31-12-12"><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta name="ramsha" content="1-1-1"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رمشة | Ramsha</title>
 <meta name="description" content="تطبيق يساعد من لا يقدر يتكلم أو يتحرك على الكلام بغمضة عينه">
@@ -2724,7 +2724,7 @@ async function inOpen(m,voice){const p=byId(m.id);inWait=0;m.r=1;inKeep();
 const PINS=['🌷','🌙','⭐','🐱','🍎','🏠'];let pin='',pinOk=false;try{pin=localStorage.eyesPin||''}catch(e){}
 const gate=cb=>pin&&!pinOk?pinAsk('الرمز السري',v=>{if(v===pin){pinOk=true;cb()}else{inMenu([Z('🔁','أجرب مرة ثانية',()=>gate(cb)),Z('↩️','رجوع',inBack)]);inBox('🔒 الرمز مو صحيح')}}):cb();
 function pinAsk(h,done){let v='',n=0;const show=()=>{inBox('🔒 '+h,'● '.repeat(n)+'○ '.repeat(3-n))};
- inMenu([...PINS.map((c,k)=>Z(c,'',()=>{v+=k;n++;show();if(n===3)done(v)})),Z('↩️','رجوع',inBack)]);show();inNow={pin:1};patience=2}
+ inMenu([...PINS.map((c,k)=>Z(c,'',()=>{v+=k;n++;show();if(n===3)done(v);else{i=prev=0;loops=0;moved=performance.now();mark()}})),Z('↩️','رجوع',inBack)]);show();inNow={pin:1};patience=2}
 function pinMenu(){if(pin){inMenu([Z('🔓','ألغي الرمز',()=>{pin='';try{localStorage.removeItem('eyesPin')}catch(e){}inboxMenu();$('msg').textContent='انلغى الرمز ✓'}),Z('↩️','رجوع',inboxMenu)]);return inBox('🔒 الرمز شغال')}
  pinAsk(G('اختاري 3 صور'),v=>pinAsk('نفس الصور مرة ثانية',w=>{if(v===w){pin=v;pinOk=true;try{localStorage.eyesPin=v}catch(e){}inboxMenu();$('msg').textContent='انحفظ الرمز ✓'}else{inboxMenu();$('msg').textContent='ما تطابقت الصور، ما انحفظ الرمز'}}))}
 
@@ -3106,7 +3106,7 @@ function step(score,face,now){
   openAt=0;if(!shut){shut=now;beeped=fired=false;target=now-moved<250?prev:i}
   const held=now-shut,need=cfg.blink*1000;bar(Math.min(1,held/need));
   if(resting||alarm){if(held>=need&&!beeped){beeped=true;beep(700,.1);if(alarm==='count'){fired=true;useAdd('p');useAdd('b');alarmStop()}}return}
-  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic')&&beeped&&!fired&&held>=need*2.25){fired=true;beep(440,.3);zoneMenu()}if(zone!=='aud'&&held>180000)sleepNow();return}
+  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic')&&beeped&&!fired&&held>=need*2.25){fired=true;beep(440,.3);zoneMenu()}if(zone==='vid'&&beeped&&!fired&&held>=3500){fired=true;clearTimeout(vP);vP=0;vidMsg('');beep(330,.35)}if(zone!=='aud'&&held>180000)sleepNow();return}
   if(held>=10000&&mode!=='show'){sleepNow();return}
   if(held>=need&&!beeped){beeped=true;beep();const it=items()[target];if(mode==='show'){fired=true;next()}else if(!kb()&&it&&(RED.includes(it.say)||it.icon==='🚨')){fired=true;pick(target)}}
   if(beeped&&!fired&&held>=need*2.25){fired=true;if(kb()){beep(440,.3);del();pauseTo=now+450}else{beep(520,.12);setTimeout(()=>beep(330,.22),140);const L=items().length;i=prev=(target-1+L)%L;moved=now;stepB=1;useAdd('b');mark()}}
