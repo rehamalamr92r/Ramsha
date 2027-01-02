@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta name="ramsha" content="1-1-8"><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta name="ramsha" content="1-1-9"><meta charset="utf-8">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>رمشة | Ramsha</title>
 <meta name="description" content="تطبيق يساعد من لا يقدر يتكلم أو يتحرك على الكلام بغمضة عينه">
@@ -3105,7 +3105,7 @@ function shown(m){if(!DATA.menus[m])return[];let L=DATA.menus[m].filter(it=>!(it
  if(m==='feel')L.splice(-1,0,...gl(4).map(x=>mineIt(x,'💗')));return L}
 
 /* القوائم */
-let stepB=0,mode='menu',menu='main',i=0,prev=0,moved=0,pauseTo=0,line=-1;
+let mode='menu',menu='main',i=0,prev=0,moved=0,pauseTo=0,line=-1;
 const kb=()=>menu.startsWith('kb');let loops=0;
 /* بعد ما ينطق أو يرسل: يرجع لنفس القائمة أو الكيبورد، وما يطلع منها إلا برجوع */
 let hm=null;const keepHm=()=>{hm={m:menu,n:mineNow}};
@@ -3116,7 +3116,7 @@ function draw(){
  items().forEach((it,k)=>{const b=document.createElement('button'),s=document.createElement('span');s.textContent=it.icon;if(it.icon)b.append(s);b.append(it.label);if(it.sm){const m=document.createElement('small');m.textContent=it.sm;b.append(m)}if(it.label.length>10)b.classList.add('ll');if(it.eg)b.classList.add('eg');if(it.em){b.classList.add('em');b.setAttribute('aria-label',it.icon)}if(it.wide)b.classList.add('wide');if(k===i)b.classList.add('on');b.onclick=()=>pick(k);$('grid').append(b)});
 }
 function mark(){[...$('grid').children].forEach((b,k)=>b.classList.toggle('on',k===i))}
-function go(m){gzA=performance.now();inHide();patience=1;if(noteOn&&(m==='main'||m==='kb'))noteDrSet();if(m==='main'){if(replyTo||noteOn)text='';replyTo=null;noteOn=null;taskT=performance.now()}if(zone&&m!=='zm')zoneClose();menu=m;loops=0;if(m==='kb')kbNow=kbItems();if(kb())$('msg').textContent=replyTo?'تكتب لـ '+replyTo.name+' · صفارتين = حذف حرف':'صفارة = اختيار، صفارتين = حذف حرف';else if($('msg').textContent.match(/^صفارة|^تكتب لـ/))$('msg').textContent='';$('typed').hidden=!kb();$('typed').textContent=text;$('typed').classList.toggle('nt',!!noteOn);$('typed').scrollTop=1e6;if(noteOn&&kb()){patience=5;$('msg').textContent='📝 ملاحظة خاصة فيك · صفارتين = حذف حرف'}$('grid').classList.toggle('kb',kb());i=prev=0;moved=performance.now();draw();if(kb()&&replyTo)kbChat()}
+function go(m){gzA=performance.now();inHide();patience=1;if(noteOn&&(m==='main'||m==='kb'))noteDrSet();if(m==='main'){if(replyTo||noteOn)text='';replyTo=null;noteOn=null;taskT=performance.now()}if(zone&&m!=='zm')zoneClose();menu=m;loops=0;if(m==='kb')kbNow=kbItems();if(kb())$('msg').textContent=replyTo?'تكتب لـ '+replyTo.name+'':'صفارة = اختيار';else if($('msg').textContent.match(/^صفارة|^تكتب لـ/))$('msg').textContent='';$('typed').hidden=!kb();$('typed').textContent=text;$('typed').classList.toggle('nt',!!noteOn);$('typed').scrollTop=1e6;if(noteOn&&kb()){patience=5;$('msg').textContent='📝 ملاحظة خاصة فيك'}$('grid').classList.toggle('kb',kb());i=prev=0;moved=performance.now();draw();if(kb()&&replyTo)kbChat()}
 async function pick(k){
  active=performance.now();
  const it=items()[k];useAdd('p');if(/^(رجوع|خروج|ألغيها|القائمة)/.test(it.label))useAdd('b');
@@ -3171,7 +3171,7 @@ function wake(){resting=false;$('rest').hidden=true;active=performance.now();$('
 $('rest').onclick=wake;
 
 /* الغمضة: تُحسب مقصودة إذا طالت.
-   في الكيبورد: غمضة حتى الصفارة الأولى = اختيار، وحتى الثانية = حذف حرف */
+   الصفارة = اختيار في نفس اللحظة، في كل القوائم والكيبورد */
 /* النوم: عيون مغمضة 10 ثواني في القوائم = راحة. الصوتيات: نص ساعة بدون ما تفتح عيونها، ويرجع للمكان اللي غمضت عنده */
 let openT=0,slpP=null,slept=null;
 function sleepNow(){const p=zone==='aud'&&slpP,k=aK;if(zone)zoneClose();if(p&&p.k===k){aPos[k]={i:p.i,t:p.t};try{localStorage.eyesApos=JSON.stringify(aPos)}catch(e){}}wakes=[];rest();shut=openAt=0;beeped=fired=false;bar(0)}
@@ -3206,8 +3206,6 @@ function gzT(now,ok){const q=gzQ;if(!q)return;active=now;pauseTo=now+500;
  if(L*R>=0||Math.min(Math.abs(L),Math.abs(R))<.07){beep(330,.35);gzEnd('النظر ما ضبط هنا، نكمّل بالغمض.',0);return}
  gzC={c:o.c,l:o.l[0],r:o.r[0],u:U>.07?o.u[1]:null};beep(1046,.15);setTimeout(()=>beep(1318,.2),170);gzEnd('👀 النظر يحرّك، والغمضة تختار.',1)}
 function ctlMenu(){const back=bk(()=>go('comfort'));mineNow=cfg.gz?[Z('👁️','بالغمض بس',()=>{cfg.gz=0;saveCfg();$('gzs').value=0;go('main');$('msg').textContent='👁️ رجعنا للغمض.'}),Z('🎯','أضبط النظر من جديد',gzCal),back]:[Z('👀','بالنظر والغمض',()=>{if(gzC){cfg.gz=1;saveCfg();$('gzs').value=1;go('main');$('msg').textContent='👀 النظر يحرّك، والغمضة تختار.'}else gzCal()}),...(gzC?[Z('🎯','أضبط النظر من جديد',gzCal)]:[]),back];go('mine');$('msg').textContent=cfg.gz?'الحين: بالنظر والغمض':'الحين: بالغمض'}
-/* درجة العين المفتوحة تختلف من شخص لشخص ومن زاوية لزاوية: نتعلمها، ونعتبر العين انفتحت إذا نزلت عن نص المسافة */
-let eyO=.1,eyP=0,eyN=0;
 let shut=0,openAt=0,beeped=false,fired=false,target=0,seen=0,lost=false,back1=0;
 const bar=p=>$('hold').firstChild.style.width=p*100+'%';
 function step(score,face,now){
@@ -3215,8 +3213,7 @@ function step(score,face,now){
  else if(cfg.gone&&!lost&&!alarm&&mode!=='show'&&now-seen>cfg.gone*60000){lost=true;beep(500,.4);const t=G('تنبيه: التطبيق ما يشوف وجه المريضة من ')+(cfg.gone===2?'دقيقتين':cfg.gone===5?'5 دقايق':'ربع ساعة')+'. تأكدوا من مكان الآيباد والإضاءة.';send(t);if(EM().length)sendPeople(EM(),t)}
  /* لو ضاع الوجه لحظة والعين مغمضة نكمل الحساب. وللغمضة حدين: تبدأ عند الحد، وما تنتهي إلا لو نزلت تحته بوضوح */
  if(!face&&shut&&now-seen<350)return;
- const mid=shut&&eyP-eyO>.14?eyO+(eyP-eyO)*.5:0,closed=face&&score>(shut&&!openAt?Math.max(cfg.thr-.12,Math.min(mid,cfg.thr+.15)):shut?cfg.thr:Math.max(cfg.thr,Math.min(eyO+.13,cfg.thr+.12))), busy=now<pauseTo;
- if(face){if(eyN<20&&score<.65){eyN++;eyO+=(score-eyO)*.25}else if(!closed&&!shut)eyO+=(score-eyO)*(score<eyO?.08:.04);else if(closed&&shut&&now-shut>6000)eyO+=(score-eyO)*.02;if(closed)eyP=shut?Math.max(score,eyP*.995):score}
+ const closed=face&&score>cfg.thr, busy=now<pauseTo;
  $('cam').className=!face?'':closed?'shut':'ok';
  if(!closed)clT=0;else clT=clT||now;if(!face||closed&&now-clT>700)eyesT=now;
  if(face&&!closed||!openT||zone!=='aud'||alarm){if(slpP&&!slept&&now-openT>6e5&&zone==='aud')slept=slpP;openT=now;slpP=null}else{if(!slpP)slpP={k:aK,i:aI,t:Math.floor(sA.currentTime||0)};if(+cfg.slp&&now-openT>cfg.slp*60000){sleepNow();return}}
@@ -3227,10 +3224,9 @@ function step(score,face,now){
   openAt=0;if(!shut){shut=now;beeped=fired=false;target=now-moved<250?prev:i}
   const held=now-shut,need=cfg.blink*1000;bar(Math.min(1,held/need));
   if(resting||alarm){if(held>=need&&!beeped){beeped=true;beep(700,.1);if(alarm==='count'){fired=true;useAdd('p');useAdd('b');alarmStop()}}return}
-  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic')&&beeped&&!fired&&held>=Math.max(need*2.25,need+1400)){fired=true;beep(440,.3);zoneMenu()}if(zone==='vid'&&beeped&&!fired&&held>=3500){fired=true;clearTimeout(vP);vP=0;vidMsg('');beep(330,.35)}if(zone!=='aud'&&held>180000)sleepNow();return}
+  if(zone&&menu!=='zm'){if(held>=need&&!beeped){beeped=true;beep(700,.1)}if((zone==='q'||zone==='pic')&&beeped&&!fired&&held>=need+2200){fired=true;beep(440,.3);zoneMenu()}if(zone==='vid'&&beeped&&!fired&&held>=3500){fired=true;clearTimeout(vP);vP=0;vidMsg('');beep(330,.35)}if(zone!=='aud'&&held>180000)sleepNow();return}
   if(held>=10000&&mode!=='show'){sleepNow();return}
-  if(held>=need&&!beeped){beeped=true;beep();const it=items()[target];if(mode==='show'){fired=true;next()}else if(!kb()&&it&&(RED.includes(it.say)||it.icon==='🚨')){fired=true;pick(target)}}
-  if(beeped&&!fired&&held>=Math.max(need*2.25,need+1400)){fired=true;if(kb()){beep(440,.3);del();pauseTo=now+450}else{beep(520,.12);setTimeout(()=>beep(330,.22),140);const L=items().length;i=prev=(target-1+L)%L;moved=now;stepB=1;useAdd('b');mark()}}
+  if(held>=need&&!beeped){beeped=true;beep();fired=true;mode==='show'?next():pick(target)}
  }else if(!closed&&shut){
   openAt=openAt||now;
   if(now-openAt>=100){
@@ -3238,7 +3234,7 @@ function step(score,face,now){
     shut=openAt=0;beeped=fired=false;bar(0);if(wakes.length>=2)wake();return}
    if(zone&&menu!=='zm'){const long=openAt-shut,b=beeped,f=fired;shut=openAt=0;beeped=fired=false;bar(0);if(b)active=now;
     if(zone==='q'){if(b&&!f)qNext()}else if(zone==='vid'){if(b&&!f&&long<3500){if(vP)zoneMenu();else{vidMsg('⏭️');vPend(1100)}}}else if(zone==='pic'){if(b&&!f&&long<3500){if(now-long-zL<1500){zL=0;zMove(-1,1);zoneMenu()}else{zL=now;zMove(1)}}}else if(b&&!f&&long<3500){wakes=wakes.filter(x=>now-x<7000);wakes.push(now);if(wakes.length>=2){wakes=[];zoneMenu()}}else if(long>=3500)wakes=[];return}
-   if(beeped)active=now;const choose=beeped&&!fired;if(stepB){stepB=0;moved=now+cfg.speed*500}shut=openAt=0;beeped=fired=false;bar(0);if(choose)pick(target)}
+   if(beeped)active=moved=now;shut=openAt=0;beeped=fired=false;bar(0)}
  }
  if(resting||alarm)return;
  if(zone&&menu!=='zm'){if((zone==='q'||zone==='pic')&&!shut&&now-active>12e5){zoneClose();rest()}return}
